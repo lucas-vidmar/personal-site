@@ -13,6 +13,7 @@ export interface SocialLink {
 
 export const profile = {
   name: 'Lucas Vidmar',
+  pageTitle: 'Lucas Vidmar · Director of Innovation',
   email: 'lucas@vidm.ar',
   siteUrl: 'https://vidm.ar',
   description:
@@ -20,7 +21,7 @@ export const profile = {
   bioIntro:
     'I’m a Director of Innovation and technical product leader with a background in Electronics Engineering and Economics. At AgileEngine, I turn AI capability into client roadmaps, agentic-engineering offers like Catalyst, and internal automation.',
   bioBackground:
-    'I studied Electronics Engineering and Economics at UADE in Buenos Aires, and previously worked on cloud architecture, telecom infrastructure, and automation at Nubity, Huawei, and ExxonMobil.',
+    'I hold a BSc in Electronics Engineering and a BSc in Economics from UADE in Buenos Aires, and previously worked on cloud architecture, telecom infrastructure, and automation at Nubity, Huawei, and ExxonMobil.',
   personalInterestsPlaceholder: '',
   languages: ['Spanish (Native)', 'English (Bilingual)'],
   education: [

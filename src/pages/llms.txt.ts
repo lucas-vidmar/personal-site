@@ -11,7 +11,10 @@ export const GET: APIRoute = async ({ site }) => {
 
   const thoughts = (
     await getCollection('thoughts', ({ data }) => !data.draft && !data.placeholder)
-  ).sort((a, b) => a.data.order - b.data.order);
+  ).sort((a, b) => {
+    const dateCmp = `${b.data.year}${b.data.month}`.localeCompare(`${a.data.year}${a.data.month}`);
+    return dateCmp !== 0 ? dateCmp : a.data.order - b.data.order;
+  });
 
   const lines: string[] = [
     `# ${profile.name}`,

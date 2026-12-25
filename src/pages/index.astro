@@ -7,9 +7,23 @@ const workEntries = (await getCollection('work', ({ data }) => !data.draft)).sor
   (a, b) => a.data.order - b.data.order
 );
 
-const thoughtEntries = (await getCollection('thoughts', ({ data }) => !data.draft)).sort(
-  (a, b) => a.data.order - b.data.order
-);
+const thoughtEntries = (await getCollection('thoughts', ({ data }) => !data.draft)).sort((a, b) => {
+  const dateCmp = `${b.data.year}${b.data.month}`.localeCompare(`${a.data.year}${a.data.month}`);
+  return dateCmp !== 0 ? dateCmp : a.data.order - b.data.order;
+});
+
+const personLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.name,
+  url: profile.siteUrl,
+  email: `mailto:${profile.email}`,
+  jobTitle: 'Director of Innovation',
+  worksFor: { '@type': 'Organization', name: 'AgileEngine' },
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'UADE' },
+  knowsLanguage: ['es', 'en'],
+  sameAs: profile.socials.filter((s) => !s.placeholder).map((s) => s.href),
+};
 
 let lastDisplayedWorkYear: string | undefined = undefined;
 const workRows = workEntries.map((entry) => {
@@ -39,7 +53,7 @@ const thoughtRows = thoughtEntries.map((entry) => {
 });
 ---
 
-<BaseLayout title={profile.name} description={profile.description}>
+<BaseLayout title={profile.pageTitle} description={profile.description} jsonLd={personLd}>
   <section aria-label="Biography" class="flex flex-col gap-gutter-md">
     <p class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface text-pretty">
       I’m a Director of Innovation and technical product leader with a background in Electronics
@@ -70,16 +84,19 @@ const thoughtRows = thoughtEntries.map((entry) => {
     </p>
 
     <p class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface text-pretty">
-      Say hi by <button
+      Say hi at <a href={`mailto:${profile.email}`} class="ink-link">{profile.email}</a> (
+      <button
         id="copy-email-btn"
         type="button"
         data-email={profile.email}
-        class="ink-link cursor-pointer">email</button
+        class="ink-link cursor-pointer">copy</button
       ><span
         id="email-copied"
+        role="status"
+        aria-live="polite"
         class="hidden font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant pl-gutter-xs"
         >copied</span
-      > if you’d like to build something together or just chat.{
+      >) if you’d like to build something together or just chat.{
         profile.socials.length > 0 && (
           <>
             {' '}I’m also on{' '}
@@ -203,6 +220,76 @@ const thoughtRows = thoughtEntries.map((entry) => {
     </nav>
   </section>
 
+  <section aria-labelledby="education-heading" class="flex flex-col gap-gutter-sm">
+    <h2
+      id="education-heading"
+      class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant"
+    >
+      Education
+    </h2>
+
+    <ul class="flex flex-col gap-gutter-sm sm:gap-gutter-xs">
+      {
+        profile.education.map((item) => (
+          <li class="grid grid-cols-[50px_36px_1fr] sm:grid-cols-[58px_38px_1fr] items-baseline gap-gutter-sm py-gutter-xs">
+            <span class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">
+              {item.year}
+            </span>
+            <span aria-hidden="true" />
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">
+                {item.degree}
+              </span>
+              <span class="font-body text-body-sm sm:text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                {item.institution} · {item.notes}
+              </span>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section aria-labelledby="credentials-heading" class="flex flex-col gap-gutter-sm">
+    <h2
+      id="credentials-heading"
+      class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant"
+    >
+      Certifications &amp; Awards
+    </h2>
+
+    <ul class="flex flex-col gap-gutter-xs">
+      {
+        profile.certifications.map((item) => (
+          <li class="grid grid-cols-[50px_36px_1fr] sm:grid-cols-[58px_38px_1fr] items-baseline gap-gutter-sm py-gutter-xs">
+            <span aria-hidden="true" />
+            <span aria-hidden="true" />
+            <span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">
+              {item}
+            </span>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section aria-labelledby="languages-heading" class="flex flex-col gap-gutter-sm">
+    <h2
+      id="languages-heading"
+      class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant"
+    >
+      Languages
+    </h2>
+
+    <p
+      class="grid grid-cols-[50px_36px_1fr] sm:grid-cols-[58px_38px_1fr] gap-gutter-sm items-baseline py-gutter-xs font-body text-body-md text-light-on-surface dark:text-dark-on-surface"
+    >
+      <span aria-hidden="true" />
+      <span aria-hidden="true" />
+      <span>{profile.languages.join(' · ')}</span>
+    </p>
+  </section>
+
   {
     thoughtRows.length > 0 && (
       <section aria-label="Thoughts" class="flex flex-col gap-gutter-sm">
@@ -210,15 +297,15 @@ const thoughtRows = thoughtEntries.map((entry) => {
           <button
             id="thoughts-toggle"
             type="button"
-            aria-expanded="false"
+            aria-expanded="true"
             aria-controls="thoughts-panel"
-            class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant ink-link aria-[expanded=true]:bg-light-primary dark:aria-[expanded=true]:bg-dark-primary aria-[expanded=true]:text-light-on-primary dark:aria-[expanded=true]:text-dark-on-primary aria-[expanded=true]:no-underline cursor-pointer"
+            class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant ink-link cursor-pointer"
           >
             Thoughts
           </button>
         </div>
 
-        <div id="thoughts-panel" class="hidden">
+        <div id="thoughts-panel">
           <nav aria-label="Thoughts index">
             <ul class="flex flex-col gap-gutter-sm sm:gap-gutter-xs">
               {thoughtRows.map(({ entry, displayYear }) => {

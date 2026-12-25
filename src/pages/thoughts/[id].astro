@@ -15,9 +15,28 @@ const { entry } = Astro.props;
 const { Content } = await render(entry);
 const { title, type, year, month, summary } = entry.data;
 const dateLabel = [year, month].filter(Boolean).join('.');
+const publishedTime = `${year}-${month}-01`;
+const canonicalUrl = new URL(`/thoughts/${entry.id}/`, Astro.site ?? profile.siteUrl).toString();
+const articleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description: summary,
+  datePublished: publishedTime,
+  inLanguage: 'en',
+  mainEntityOfPage: canonicalUrl,
+  author: { '@type': 'Person', name: profile.name, url: profile.siteUrl },
+};
 ---
 
-<BaseLayout title={`${title} — ${profile.name}`} description={summary} showBackHome={true}>
+<BaseLayout
+  title={`${title} — ${profile.name}`}
+  description={summary}
+  showBackHome={true}
+  ogType="article"
+  publishedTime={publishedTime}
+  jsonLd={articleLd}
+>
   <article class="flex flex-col gap-gutter-lg">
     <header class="flex flex-col gap-gutter-xs">
       <div class="flex items-baseline justify-between gap-gutter-md">
