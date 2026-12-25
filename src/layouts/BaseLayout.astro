@@ -1,0 +1,140 @@
+---
+import '../styles/global.css';
+import { profile } from '../data/profile';
+
+interface Props {
+  title?: string;
+  description?: string;
+  showBackHome?: boolean;
+}
+
+const {
+  title = profile.name,
+  description = profile.description,
+  showBackHome = false,
+} = Astro.props;
+
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? profile.siteUrl).toString();
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <script is:inline>
+      (function () {
+        try {
+          if (localStorage.getItem('theme') === 'dark') {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body
+    class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-light-primary dark:selection:bg-dark-primary selection:text-light-on-primary dark:selection:text-dark-on-primary"
+  >
+    <div
+      class="min-h-screen w-full flex justify-center px-page-margin pt-gutter-xl pb-section sm:pt-24 sm:pb-24"
+    >
+      <main class="w-full max-w-xl flex flex-col gap-gutter-lg sm:gap-gutter-xl">
+        <header class="flex items-baseline justify-between gap-gutter-md">
+          {
+            showBackHome ? (
+              <a
+                href="/"
+                class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-primary dark:hover:bg-dark-primary hover:text-light-on-primary dark:hover:text-dark-on-primary focus-visible:bg-light-primary dark:focus-visible:bg-dark-primary focus-visible:text-light-on-primary dark:focus-visible:text-dark-on-primary focus-visible:outline-none"
+              >
+                {profile.name}
+              </a>
+            ) : (
+              <h1 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">
+                {profile.name}
+              </h1>
+            )
+          }
+          <button
+            id="theme-toggle"
+            type="button"
+            aria-pressed="false"
+            class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-primary dark:hover:bg-dark-primary hover:text-light-on-primary dark:hover:text-dark-on-primary focus-visible:bg-light-primary dark:focus-visible:bg-dark-primary focus-visible:text-light-on-primary dark:focus-visible:text-dark-on-primary focus-visible:outline-none cursor-pointer"
+          >
+            dark
+          </button>
+        </header>
+
+        <slot />
+
+        <footer class="pt-gutter-sm flex items-baseline justify-between gap-gutter-md">
+          {
+            showBackHome ? (
+              <a
+                href="/"
+                class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant ink-link"
+              >
+                &larr; back
+              </a>
+            ) : (
+              <a
+                href="/llms.txt"
+                class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant ink-link"
+              >
+                llms.txt
+              </a>
+            )
+          }
+          {
+            showBackHome && (
+              <a
+                href="/llms.txt"
+                class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant ink-link"
+              >
+                llms.txt
+              </a>
+            )
+          }
+        </footer>
+      </main>
+    </div>
+
+    <script is:inline>
+      (function () {
+        var themeBtn = document.getElementById('theme-toggle');
+        function syncThemeButton() {
+          if (!themeBtn) return;
+          var isDark = document.documentElement.classList.contains('dark');
+          themeBtn.textContent = isDark ? 'light' : 'dark';
+          themeBtn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+        }
+        syncThemeButton();
+        if (themeBtn) {
+          themeBtn.addEventListener('click', function () {
+            var isDark = document.documentElement.classList.toggle('dark');
+            try {
+              localStorage.setItem('theme', isDark ? 'dark' : 'light');
+            } catch (e) {}
+            syncThemeButton();
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

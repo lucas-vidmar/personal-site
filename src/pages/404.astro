@@ -1,0 +1,15 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { profile } from '../data/profile';
+---
+
+<BaseLayout title={`Not found — ${profile.name}`} description="Page not found." showBackHome={true}>
+  <section class="flex flex-col gap-gutter-sm">
+    <h1 class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">
+      404
+    </h1>
+    <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+      This page doesn’t exist.
+    </p>
+  </section>
+</BaseLayout>

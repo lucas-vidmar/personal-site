@@ -1,0 +1,58 @@
+---
+title: I/O Module
+type: lab
+year: "2025"
+month: "02"
+order: 4
+summary: A compact hardware I/O module that lets you read sensors and drive actuators directly from a web browser.
+---
+
+<figure class="flex flex-col gap-gutter-xs">
+  <img
+    src="/images/modulo-io/mounting.webp"
+    alt="Assembled I/O module prototype on a bench holder with display and rotary encoder"
+    class="w-full h-auto rounded border border-light-outline-variant dark:border-dark-outline-variant"
+    loading="lazy"
+  />
+  <figcaption class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+    Hardware prototype on the bench
+  </figcaption>
+</figure>
+
+When someone starts learning electronics or automation, the fun part happens in the physical world: reading a sensor, dimming an LED, hearing a relay click. What usually kills the momentum is spending the first hour fighting serial monitors, toolchains, and boilerplate code before anything actually moves.
+
+This module removes that friction. You wire up your inputs and outputs, open a browser tab, and immediately start experimenting—watching sensor values update live, flipping switches, and dragging sliders that drive real hardware on your desk.
+
+Everything lives in one self-contained board designed to be poked at safely in a classroom or on a workbench, bridging physical electronics and a dead-simple web interface.
+
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md items-start">
+  <figure class="flex flex-col gap-gutter-xs">
+    <div class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-white p-gutter-sm">
+      <img
+        src="/images/modulo-io/web-interface.png"
+        alt="Browser control panel showing sensor readings and output toggles and sliders"
+        class="w-full max-w-[300px] h-auto mx-auto"
+        loading="lazy"
+      />
+    </div>
+    <figcaption class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-center">
+      Live browser control panel
+    </figcaption>
+  </figure>
+
+  <figure class="flex flex-col gap-gutter-xs">
+    <div class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-white p-gutter-sm">
+      <img
+        src="/images/modulo-io/pcb-render.webp"
+        alt="3D render of the custom I/O module PCB"
+        class="w-full max-w-[300px] h-auto mx-auto"
+        loading="lazy"
+      />
+    </div>
+    <figcaption class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-center">
+      Custom PCB render
+    </figcaption>
+  </figure>
+</div>
+
+Explore the project on [GitHub](https://github.com/lucas-vidmar/seminario-modulo-io).

@@ -1,0 +1,53 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { profile } from '../../data/profile';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('work', ({ data }) => !data.draft && !data.comingSoon);
+  return entries.map((entry) => ({
+    params: { id: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const { title, subtitle, year, month, ongoing, summary } = entry.data;
+const dateLabel = [year, month].filter(Boolean).join('.');
+---
+
+<BaseLayout title={`${title} — ${profile.name}`} description={summary} showBackHome={true}>
+  <article class="flex flex-col gap-gutter-lg">
+    <header class="flex flex-col gap-gutter-xs">
+      <div class="flex items-baseline justify-between gap-gutter-md">
+        <h1 class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">
+          {title}
+        </h1>
+        {
+          dateLabel && (
+            <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">
+              {dateLabel}
+            </span>
+          )
+        }
+      </div>
+      <div class="flex items-baseline gap-gutter-sm">
+        <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          {subtitle}
+        </span>
+        {
+          ongoing && (
+            <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              &middot; ongoing
+            </span>
+          )
+        }
+      </div>
+    </header>
+
+    <div class="prose-editorial">
+      <Content />
+    </div>
+  </article>
+</BaseLayout>
