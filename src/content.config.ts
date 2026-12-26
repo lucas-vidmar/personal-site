@@ -2,6 +2,12 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
+const workRole = z.object({
+  title: z.string(),
+  start: z.string(),
+  end: z.string().optional(),
+});
+
 const work = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/work' }),
   schema: z.object({
@@ -15,6 +21,7 @@ const work = defineCollection({
     placeholder: z.boolean().default(false),
     draft: z.boolean().default(false),
     summary: z.string(),
+    roles: z.array(workRole).default([]),
   }),
 });
 

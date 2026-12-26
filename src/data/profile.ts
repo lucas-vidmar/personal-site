@@ -80,7 +80,7 @@ export const profile = {
     },
     {
       year: '2026',
-      text: 'Appointed VP of Innovation at AgileEngine, overseeing a $12M portfolio and launching Catalyst. Graduated with a BSc in Economics at UADE.',
+      text: 'Appointed Director of Innovation, then VP of Innovation at AgileEngine, overseeing a $12M portfolio and launching Catalyst. Graduated with a BSc in Economics at UADE.',
     },
   ] as TimelineItem[],
 };

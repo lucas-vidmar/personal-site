@@ -55,7 +55,13 @@ export const GET: APIRoute = async ({ site }) => {
     ...work.map((entry) => {
       const date = [entry.data.year, entry.data.month].filter(Boolean).join('.');
       const ongoing = entry.data.ongoing ? ' (ongoing)' : '';
-      return `- [${entry.data.title}](${origin}/work/${entry.id}) — ${entry.data.subtitle}${ongoing} [${date}]: ${entry.data.summary}`;
+      const roleLine =
+        entry.data.roles.length > 0
+          ? entry.data.roles
+              .map((role) => `${role.title} (${role.start} – ${role.end ?? 'present'})`)
+              .join(' → ')
+          : `${entry.data.subtitle}${ongoing} [${date}]`;
+      return `- [${entry.data.title}](${origin}/work/${entry.id}) — ${roleLine}: ${entry.data.summary}`;
     }),
   ];
 

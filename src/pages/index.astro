@@ -118,7 +118,7 @@ const thoughtRows = thoughtEntries.map((entry) => {
       <ul class="flex flex-col gap-gutter-sm sm:gap-gutter-xs">
         {
           workRows.map(({ entry, displayYear }) => {
-            const { title, subtitle, month, ongoing, comingSoon, placeholder } = entry.data;
+            const { title, subtitle, month, ongoing, comingSoon, placeholder, roles } = entry.data;
             if (comingSoon) {
               return (
                 <li
@@ -185,9 +185,26 @@ const thoughtRows = thoughtEntries.map((entry) => {
                       </span>
                     )}
                   </div>
-                  <span class="font-body text-body-sm sm:text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant sm:text-right">
-                    {subtitle}
-                  </span>
+                  {roles.length > 0 ? (
+                    <ul class="flex flex-col gap-gutter-xs sm:text-right">
+                      {[...roles].reverse().map((role, idx) => (
+                        <li
+                          class:list={[
+                            'font-body text-body-sm',
+                            idx === 0
+                              ? 'text-light-on-surface dark:text-dark-on-surface'
+                              : 'text-light-on-surface-variant dark:text-dark-on-surface-variant',
+                          ]}
+                        >
+                          {role.title}
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <span class="font-body text-body-sm sm:text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant sm:text-right">
+                      {subtitle}
+                    </span>
+                  )}
                 </div>
               </li>
             );

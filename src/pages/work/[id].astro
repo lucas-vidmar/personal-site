@@ -13,8 +13,11 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props;
 const { Content } = await render(entry);
-const { title, subtitle, year, month, ongoing, summary } = entry.data;
-const dateLabel = [year, month].filter(Boolean).join('.');
+const { title, subtitle, year, month, ongoing, summary, roles } = entry.data;
+const dateLabel =
+  roles.length > 0
+    ? `${roles[0].start} – ${ongoing ? 'present' : (roles[roles.length - 1].end ?? '')}`
+    : [year, month].filter(Boolean).join('.');
 ---
 
 <BaseLayout title={`${title} — ${profile.name}`} description={summary} showBackHome={true}>
@@ -26,24 +29,46 @@ const dateLabel = [year, month].filter(Boolean).join('.');
         </h1>
         {
           dateLabel && (
-            <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">
+            <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums whitespace-nowrap">
               {dateLabel}
             </span>
           )
         }
       </div>
-      <div class="flex items-baseline gap-gutter-sm">
-        <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
-          {subtitle}
-        </span>
-        {
-          ongoing && (
-            <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
-              &middot; ongoing
-            </span>
-          )
-        }
-      </div>
+      {roles.length > 0 ? (
+        <ul class="flex flex-col gap-gutter-xs">
+          {roles.map((role, idx) => (
+            <li class="flex items-baseline justify-between gap-gutter-md">
+              <span
+                class:list={[
+                  'font-body text-body-sm',
+                  idx === roles.length - 1
+                    ? 'text-light-on-surface dark:text-dark-on-surface'
+                    : 'text-light-on-surface-variant dark:text-dark-on-surface-variant',
+                ]}
+              >
+                {role.title}
+              </span>
+              <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums whitespace-nowrap">
+                {role.start} – {role.end ?? 'present'}
+              </span>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <div class="flex items-baseline gap-gutter-sm">
+          <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            {subtitle}
+          </span>
+          {
+            ongoing && (
+              <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                &middot; ongoing
+              </span>
+            )
+          }
+        </div>
+      )}
     </header>
 
     <div class="prose-editorial">
