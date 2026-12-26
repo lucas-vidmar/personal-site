@@ -64,8 +64,16 @@ const thoughtRows = thoughtEntries.map((entry) => {
     </p>
 
     <p class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface text-pretty">
-      You can ping me via <a href={`mailto:${profile.email}`} class="ink-link">email</a> if you’d
-      like to build something together or just chat.{
+      You can ping me via <a
+        id="email-link"
+        href={`mailto:${profile.email}`}
+        class="ink-link"
+        title={profile.email}>email</a><span
+        id="email-hint"
+        role="status"
+        aria-live="polite"
+        class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"></span> if
+      you’d like to build something together or just chat.{
         profile.socials.length > 0 && (
           <>
             {' '}I’m also on{' '}
@@ -260,6 +268,26 @@ const thoughtRows = thoughtEntries.map((entry) => {
       }
 
       bindToggle('thoughts-toggle', 'thoughts-panel');
+
+      // mailto does nothing when the system has no default mail handler:
+      // copy the address and show it inline so the click always has an effect.
+      var emailLink = document.getElementById('email-link');
+      var emailHint = document.getElementById('email-hint');
+      if (emailLink && emailHint) {
+        var emailTimer = null;
+        emailLink.addEventListener('click', function () {
+          var email = (emailLink.getAttribute('href') || '').replace(/^mailto:/, '');
+          if (!email) return;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(email).catch(function () {});
+          }
+          emailHint.textContent = ' (' + email + ' copied)';
+          if (emailTimer) clearTimeout(emailTimer);
+          emailTimer = setTimeout(function () {
+            emailHint.textContent = '';
+          }, 3000);
+        });
+      }
     })();
   </script>
 </BaseLayout>
