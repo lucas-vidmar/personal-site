@@ -18,7 +18,7 @@ const personLd = {
   name: profile.name,
   url: profile.siteUrl,
   email: `mailto:${profile.email}`,
-  jobTitle: 'Director of Innovation',
+  jobTitle: 'VP of Innovation',
   worksFor: { '@type': 'Organization', name: 'AgileEngine' },
   alumniOf: { '@type': 'CollegeOrUniversity', name: 'UADE' },
   knowsLanguage: ['es', 'en'],
@@ -56,35 +56,15 @@ const thoughtRows = thoughtEntries.map((entry) => {
 <BaseLayout title={profile.name} description={profile.description} jsonLd={personLd}>
   <section aria-label="Biography" class="flex flex-col gap-gutter-md">
     <p class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface text-pretty">
-      I’m a Director of Innovation and technical product leader with a background in Electronics
-      Engineering and Economics. At <a href="/work/agileengine" class="ink-link">AgileEngine</a>, I
-      turn AI capability into client roadmaps, agentic-engineering offers like <a
-        href="/work/agileengine#catalyst"
-        class="ink-link">Catalyst</a
-      >, and internal automation.
+      {profile.bioIntro}
     </p>
 
     <p class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface text-pretty">
-      {profile.bioBackground}{
-        profile.personalInterestsPlaceholder && (
-          <>
-            {' '}Outside of work,{' '}
-            <span
-              class:list={[
-                profile.personalInterestsPlaceholder.startsWith('[') &&
-                  'text-light-on-surface-variant dark:text-dark-on-surface-variant',
-              ]}
-            >
-              {profile.personalInterestsPlaceholder}
-            </span>
-            .
-          </>
-        )
-      }
+      {profile.bioBackground}
     </p>
 
     <p class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface text-pretty">
-      Say hi at <a href={`mailto:${profile.email}`} class="ink-link">{profile.email}</a> (
+      You can ping me at <a href={`mailto:${profile.email}`} class="ink-link">{profile.email}</a> (
       <button
         id="copy-email-btn"
         type="button"

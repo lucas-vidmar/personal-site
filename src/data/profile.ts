@@ -16,11 +16,11 @@ export const profile = {
   email: 'lucas@vidm.ar',
   siteUrl: 'https://vidm.ar',
   description:
-    'Director of Innovation and technical product leader with a background in Electronics Engineering and Economics.',
+    'Electronics engineer and economist, VP of Innovation at AgileEngine, teacher and AI Council board member at UADE.',
   bioIntro:
-    'I’m a Director of Innovation and technical product leader with a background in Electronics Engineering and Economics. At AgileEngine, I turn AI capability into client roadmaps, agentic-engineering offers like Catalyst, and internal automation.',
+    'Hey, I’m Lucas, I’m an electronics engineer and economist, currently exploring master’s programs. I’ve been in tech my whole life, and like most people my age got into it because of video games. Started out when I was 12 repairing computers at a local shop, which introduced me to the world of electronics. Ever since then, I’ve been involved with tech one way or another.',
   bioBackground:
-    'I hold a BSc in Electronics Engineering and a BSc in Economics from UADE in Buenos Aires, and previously worked on cloud architecture, telecom infrastructure, and automation at Nubity, Huawei, and ExxonMobil.',
+    'Now, I’m VP of Innovation at AgileEngine, a teacher and also a board member at the AI Council at UADE. In my free time, I also collaborate on research projects for the university, and these days I’m mostly experimenting with anything AI related.',
   personalInterestsPlaceholder: '',
   languages: ['Spanish (Native)', 'English (Bilingual)'],
   education: [
@@ -80,7 +80,7 @@ export const profile = {
     },
     {
       year: '2026',
-      text: 'Appointed Director of Innovation at AgileEngine, overseeing a $12M portfolio and launching Catalyst. Graduated with a BSc in Economics at UADE.',
+      text: 'Appointed VP of Innovation at AgileEngine, overseeing a $12M portfolio and launching Catalyst. Graduated with a BSc in Economics at UADE.',
     },
   ] as TimelineItem[],
 };
