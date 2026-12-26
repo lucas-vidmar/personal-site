@@ -13,7 +13,6 @@ export interface SocialLink {
 
 export const profile = {
   name: 'Lucas Vidmar',
-  pageTitle: 'Lucas Vidmar · Director of Innovation',
   email: 'lucas@vidm.ar',
   siteUrl: 'https://vidm.ar',
   description:

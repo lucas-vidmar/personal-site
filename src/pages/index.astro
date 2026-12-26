@@ -53,7 +53,7 @@ const thoughtRows = thoughtEntries.map((entry) => {
 });
 ---
 
-<BaseLayout title={profile.pageTitle} description={profile.description} jsonLd={personLd}>
+<BaseLayout title={profile.name} description={profile.description} jsonLd={personLd}>
   <section aria-label="Biography" class="flex flex-col gap-gutter-md">
     <p class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface text-pretty">
       I’m a Director of Innovation and technical product leader with a background in Electronics
@@ -218,76 +218,6 @@ const thoughtRows = thoughtEntries.map((entry) => {
         }
       </ul>
     </nav>
-  </section>
-
-  <section aria-labelledby="education-heading" class="flex flex-col gap-gutter-sm">
-    <h2
-      id="education-heading"
-      class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant"
-    >
-      Education
-    </h2>
-
-    <ul class="flex flex-col gap-gutter-sm sm:gap-gutter-xs">
-      {
-        profile.education.map((item) => (
-          <li class="grid grid-cols-[50px_36px_1fr] sm:grid-cols-[58px_38px_1fr] items-baseline gap-gutter-sm py-gutter-xs">
-            <span class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">
-              {item.year}
-            </span>
-            <span aria-hidden="true" />
-            <div class="flex flex-col gap-gutter-xs">
-              <span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">
-                {item.degree}
-              </span>
-              <span class="font-body text-body-sm sm:text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
-                {item.institution} · {item.notes}
-              </span>
-            </div>
-          </li>
-        ))
-      }
-    </ul>
-  </section>
-
-  <section aria-labelledby="credentials-heading" class="flex flex-col gap-gutter-sm">
-    <h2
-      id="credentials-heading"
-      class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant"
-    >
-      Certifications &amp; Awards
-    </h2>
-
-    <ul class="flex flex-col gap-gutter-xs">
-      {
-        profile.certifications.map((item) => (
-          <li class="grid grid-cols-[50px_36px_1fr] sm:grid-cols-[58px_38px_1fr] items-baseline gap-gutter-sm py-gutter-xs">
-            <span aria-hidden="true" />
-            <span aria-hidden="true" />
-            <span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">
-              {item}
-            </span>
-          </li>
-        ))
-      }
-    </ul>
-  </section>
-
-  <section aria-labelledby="languages-heading" class="flex flex-col gap-gutter-sm">
-    <h2
-      id="languages-heading"
-      class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant"
-    >
-      Languages
-    </h2>
-
-    <p
-      class="grid grid-cols-[50px_36px_1fr] sm:grid-cols-[58px_38px_1fr] gap-gutter-sm items-baseline py-gutter-xs font-body text-body-md text-light-on-surface dark:text-dark-on-surface"
-    >
-      <span aria-hidden="true" />
-      <span aria-hidden="true" />
-      <span>{profile.languages.join(' · ')}</span>
-    </p>
   </section>
 
   {
