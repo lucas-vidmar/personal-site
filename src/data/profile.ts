@@ -16,11 +16,11 @@ export const profile = {
   email: 'lucas@vidm.ar',
   siteUrl: 'https://vidm.ar',
   description:
-    'Electronics engineer and economist, VP of Innovation at AgileEngine, teacher and AI Council board member at UADE.',
+    'Electronics engineer and economist, VP of Innovation at AgileEngine, teacher and AI Board member at UADE.',
   bioIntro:
     'Hey, I’m Lucas, I’m an electronics engineer and economist, currently exploring master’s programs. I’ve been in tech my whole life, and like most people my age got into it because of video games. Started out when I was 12 repairing computers at a local shop, which introduced me to the world of electronics. Ever since then, I’ve been involved with tech one way or another.',
   bioBackground:
-    'Now, I’m VP of Innovation at AgileEngine, a teacher and also a board member at the AI Council at UADE. In my free time, I also collaborate on research projects for the university, and these days I’m mostly experimenting with anything AI related.',
+    'Now, I’m VP of Innovation at AgileEngine, at UADE, I teach various system design, electronics and science classes and also participate as a member of the AI Board. In my free time, I also collaborate on research projects for the university, and these days I’m mostly experimenting with anything AI related.',
   personalInterestsPlaceholder: '',
   languages: ['Spanish (Native)', 'English (Bilingual)'],
   education: [

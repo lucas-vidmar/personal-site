@@ -64,19 +64,8 @@ const thoughtRows = thoughtEntries.map((entry) => {
     </p>
 
     <p class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface text-pretty">
-      You can ping me at <a href={`mailto:${profile.email}`} class="ink-link">{profile.email}</a> (
-      <button
-        id="copy-email-btn"
-        type="button"
-        data-email={profile.email}
-        class="ink-link cursor-pointer">copy</button
-      ><span
-        id="email-copied"
-        role="status"
-        aria-live="polite"
-        class="hidden font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant pl-gutter-xs"
-        >copied</span
-      >) if you’d like to build something together or just chat.{
+      You can ping me via <a href={`mailto:${profile.email}`} class="ink-link">email</a> if you’d
+      like to build something together or just chat.{
         profile.socials.length > 0 && (
           <>
             {' '}I’m also on{' '}
@@ -271,23 +260,6 @@ const thoughtRows = thoughtEntries.map((entry) => {
       }
 
       bindToggle('thoughts-toggle', 'thoughts-panel');
-
-      var copyBtn = document.getElementById('copy-email-btn');
-      var copiedBadge = document.getElementById('email-copied');
-      if (copyBtn && copiedBadge) {
-        var timer = null;
-        copyBtn.addEventListener('click', function () {
-          var email = copyBtn.getAttribute('data-email') || 'lucas@vidm.ar';
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(email).catch(function () {});
-          }
-          copiedBadge.classList.remove('hidden');
-          if (timer) clearTimeout(timer);
-          timer = setTimeout(function () {
-            copiedBadge.classList.add('hidden');
-          }, 2000);
-        });
-      }
     })();
   </script>
 </BaseLayout>
