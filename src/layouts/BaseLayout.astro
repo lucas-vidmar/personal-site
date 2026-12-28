@@ -81,13 +81,13 @@ const ogImageUrl = new URL('/og.png', Astro.site ?? profile.siteUrl).toString();
         class:list={[
           'mx-auto flex w-full justify-center',
           sideNav
-            ? 'max-w-xl items-start gap-gutter-xl xl:max-w-[66rem] xl:gap-x-12'
+            ? 'max-w-xl items-start gap-gutter-xl xl:max-w-[62rem] xl:gap-x-12'
             : 'max-w-xl',
         ]}
       >
         {
           sideNav && (
-            <aside class="hidden w-48 shrink-0 self-stretch xl:block" aria-label="Sections">
+            <aside class="hidden w-40 shrink-0 self-stretch xl:block" aria-label="Sections">
               <div class="sticky top-8">
                 <slot name="sideNav" />
               </div>
@@ -182,7 +182,7 @@ const ogImageUrl = new URL('/og.png', Astro.site ?? profile.siteUrl).toString();
         </main>
         {
           sideNav && (
-            <div class="hidden w-48 shrink-0 xl:block" aria-hidden="true" />
+            <div class="hidden w-40 shrink-0 xl:block" aria-hidden="true" />
           )
         }
       </div>

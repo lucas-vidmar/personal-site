@@ -110,13 +110,48 @@
   @apply underline underline-offset-2 decoration-light-outline-variant dark:decoration-dark-outline-variant hover:bg-light-primary dark:hover:bg-dark-primary hover:text-light-on-primary dark:hover:text-dark-on-primary hover:no-underline focus-visible:bg-light-primary dark:focus-visible:bg-dark-primary focus-visible:text-light-on-primary dark:focus-visible:text-dark-on-primary focus-visible:no-underline focus-visible:outline-none;
 }
 
-/* Side section nav on thought pages */
+/* Side section nav on thought pages (styled after minwookshin.com document nav) */
 .side-link {
-  @apply w-fit font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant transition-colors hover:bg-light-primary dark:hover:bg-dark-primary hover:text-light-on-primary dark:hover:text-dark-on-primary focus-visible:bg-light-primary dark:focus-visible:bg-dark-primary focus-visible:text-light-on-primary dark:focus-visible:text-dark-on-primary focus-visible:outline-none;
+  display: block;
+  width: fit-content;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.15px;
+  color: #909090;
+  padding: 4px 8px;
+  margin-left: -8px;
+  text-decoration: none;
+  transition: color 0.18s;
+}
+
+.side-link:hover,
+.side-link:focus-visible {
+  color: var(--color-light-on-surface);
+  outline: none;
 }
 
 .side-link.active {
-  @apply font-medium text-light-on-surface dark:text-dark-on-surface;
+  color: var(--color-light-on-surface);
+}
+
+.dark .side-link {
+  color: #8c8c8c;
+}
+
+.dark .side-link:hover,
+.dark .side-link:focus-visible {
+  color: var(--color-dark-on-surface);
+}
+
+.dark .side-link.active {
+  color: var(--color-dark-on-surface);
+}
+
+.side-scroll .side-link {
+  margin-left: 0;
+  padding-inline: 0;
 }
 
 .side-scroll {
