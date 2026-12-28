@@ -4,7 +4,7 @@ type: paper
 year: "2026"
 month: "10"
 order: 2
-summary: Measuring how exposed Argentina’s workforce is to generative AI—and whether jobs actually shifted in the three years after ChatGPT launched.
+summary: Measuring how exposed Argentina’s workforce is to generative AI, and whether jobs actually shifted in the three years after ChatGPT launched.
 ---
 
 *An extension of Pizzinelli et al. (2023) with time series*
@@ -21,9 +21,7 @@ The standard AI exposure measures, AIOE (Felten et al., 2021) and its complement
 
 Both classifications were recorded for the same workers in two 2015 EPH waves (Q1 and Q2). We use that overlap to estimate a probabilistic crosswalk across 443 validated CNO-2001 codes rather than forcing a 1-to-1 match. For the cross-country comparison, we split 2022 Argentine employment fractionally into ISCO-08 cells. In the quarterly panel, scores stay at the CNO level so wages, hours, informality, and self-employment are observed directly, and we account explicitly for the attenuation caused by within-code averaging.
 
-- **Dual-coded 2015 microdata.** EPH 2015 Q1 and Q2 record CNO-2001 and ISCO-08 for the same respondents, giving empirical mapping weights for 443 validated codes.
-- **From raw AIOE to C-AIOE.** Pizzinelli et al.’s complementarity index (θ) scales down raw technical exposure in jobs where social interaction, responsibility, or physical context favors human oversight.
-- **Cross-section and time series.** Fractional allocation onto 2022 EPH makes the international curves directly comparable, while the 2016–2025 panel tracks exposed jobs after ChatGPT.
+EPH 2015 Q1 and Q2 record both CNO-2001 and ISCO-08 for the same respondents, which gives empirical mapping weights for 443 validated codes. Pizzinelli et al.’s complementarity index (θ) scales down raw technical exposure in jobs where social interaction, responsibility, or physical context favors human oversight. Fractional allocation onto the 2022 EPH makes the international curves directly comparable, and the 2016–2025 panel tracks exposed jobs after ChatGPT.
 
 ## ② Cross-country distribution
 
@@ -123,11 +121,11 @@ The single test with raw *p* &lt; 0.05 (public-sector informality, 2018 Q1–202
 
 Four economic mechanisms explain why 25.4% of employment can sit above p80 of C-AIOE without a detectable aggregate shift three years after late 2022:
 
-- **The productivity J-curve.** General-purpose technologies take years of workflow redesign, software integration, and worker training before moving aggregate employment, even when online freelance markets react much sooner.
-- **Technical vs. economic feasibility (I vs. I\*).** Technical exposure tracks what AI can assist on paper, not what firms find profitable to adopt. Low wages in dollars, tight credit, and high informality keep Argentina’s economic adoption threshold well below the US technical frontier.
-- **Adjustment inside the job.** Early adoption tends to rearrange tasks within existing occupations. Workers spend less time drafting or coding and more time checking outputs, while total headcount stays put.
-- **Consistent with Nordic register studies.** Administrative register studies in Finland, Norway, and Denmark also find zero or tiny aggregate employment and wage shifts in the first 2–3 years after ChatGPT. Our EPH panel rules out large shocks (&gt;22.8% in employment, &gt;8.0% in real wages), though smaller, gradual shifts remain possible.
+- General-purpose technologies take years of workflow redesign, software integration, and worker training before moving aggregate employment, even when online freelance markets react much sooner (the productivity J-curve).
+- Technical exposure (I) tracks what AI can assist on paper, not what firms find profitable to adopt (I\*). Low wages in dollars, tight credit, and high informality keep Argentina’s economic adoption threshold well below the US technical frontier.
+- Early adoption tends to rearrange tasks within existing occupations. Workers spend less time drafting or coding and more time checking outputs, while total headcount stays put.
+- Administrative register studies in Finland, Norway, and Denmark also find zero or tiny aggregate employment and wage shifts in the first 2–3 years after ChatGPT. Our EPH panel rules out large shocks (&gt;22.8% in employment, &gt;8.0% in real wages), though smaller, gradual shifts remain possible.
 
-**Scope and interpretation.** AIOE and C-AIOE measure ex-ante technical exposure based on US occupational tasks. They do not measure realized AI adoption or forecast job losses. Similarly, a null event study does not prove AI has zero effect in Argentina; it sets the smallest relative shift our design can rule out over 2022 Q4–2025 Q4.
+AIOE and C-AIOE measure ex-ante technical exposure based on US occupational tasks. They do not measure realized AI adoption or forecast job losses. Similarly, a null event study does not prove AI has zero effect in Argentina; it sets the smallest relative shift our design can rule out over 2022 Q4–2025 Q4.
 
 Explore the [interactive microsite](https://lucas-vidmar.github.io/occupational-exposure-to-ai-in-argentina/?lang=en) for the charts, the occupation search across all 443 codes, and the event-study explorer.
