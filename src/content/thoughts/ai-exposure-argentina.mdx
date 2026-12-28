@@ -1,13 +1,39 @@
 ---
-title: AI Exposure in Argentina
+title: Occupational Exposure to Artificial Intelligence in Argentina
 type: paper
 year: "2026"
-month: "12"
+month: "10"
 order: 2
 summary: Measuring how exposed Argentina’s workforce is to generative AI—and whether jobs actually shifted in the three years after ChatGPT launched.
 ---
 
-Everyone has an opinion on how generative AI is reshaping work, usually borrowed from US headlines. In Argentina, almost nobody had actually measured which jobs are exposed—let alone checked whether anything moved in the labor market once ChatGPT arrived in late 2022.
+*An extension of Pizzinelli et al. (2023) with time series*
+
+**Lucas Tomás Vidmar** · **Tomás Donato D'Acciavo**
+
+We build a probabilistic crosswalk for 443 validated Argentine occupations to measure exposure to generative AI, then follow those jobs over 39 quarters (2016–2025) to test whether more exposed workers diverged after ChatGPT launched in late 2022. Argentina sits between the United States and Brazil on exposure, with no statistically detectable labor-market shift three years later.
+
+Read the [full paper](https://lucas-vidmar.github.io/occupational-exposure-to-ai-in-argentina/paper/occupational_exposure_ai_argentina_2026_en.pdf) or browse the [GitHub repo](https://github.com/lucas-vidmar/occupational-exposure-to-ai-in-argentina). The [web companion](https://lucas-vidmar.github.io/occupational-exposure-to-ai-in-argentina/?lang=en) carries the interactive charts, the occupation search across all 443 codes, and the event-study explorer.
+
+## ① Measurement & crosswalk
+
+### Mapping international AI indexes onto Argentina’s labor market
+
+The standard AI exposure measures, AIOE (Felten et al., 2021) and its complementarity-adjusted version C-AIOE (Pizzinelli et al., 2023), are built on ISCO-08 occupations. Argentina’s Permanent Household Survey (EPH, INDEC) uses the national CNO-2001 classification instead, where a single national code often covers several international jobs.
+
+Both classifications were recorded for the same workers in two 2015 EPH waves (Q1 and Q2). We use that overlap to estimate a probabilistic crosswalk across 443 validated CNO-2001 codes rather than forcing a 1-to-1 match. For the cross-country comparison, we split 2022 Argentine employment fractionally into ISCO-08 cells. In the quarterly panel, scores stay at the CNO level so wages, hours, informality, and self-employment are observed directly, and we account explicitly for the attenuation caused by within-code averaging.
+
+- **Dual-coded 2015 microdata.** EPH 2015 Q1 and Q2 record CNO-2001 and ISCO-08 for the same respondents, giving empirical mapping weights for 443 validated codes.
+- **From raw AIOE to C-AIOE.** Pizzinelli et al.’s complementarity index (θ) scales down raw technical exposure in jobs where social interaction, responsibility, or physical context favors human oversight.
+- **Cross-section and time series.** Fractional allocation onto 2022 EPH makes the international curves directly comparable, while the 2016–2025 panel tracks exposed jobs after ChatGPT.
+
+## ② Cross-country distribution
+
+### Between the United States and Brazil, with mass in both tails
+
+In 2022, 42.8% of Argentine employment falls below the 40th percentile of C-AIOE and 25.4% sits above the 80th. That puts Argentina between advanced and developing peers on the lower tail: above the United States (38.5%) and the United Kingdom (36.0%), but below Brazil (44.1%), South Africa (45.2%), and India (72.1%). At the top of the distribution, Argentina is ahead of Brazil (22.8%), Colombia (18.4%), and the US (22.5%), behind only the UK (28.4%).
+
+Switching between C-AIOE and AIOE shows what the complementarity adjustment changes: cross-country gaps shrink in the lower tail, while Argentina moves ahead of the US at the top.
 
 <figure class="flex flex-col gap-gutter-xs">
   <div class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-white p-gutter-sm">
@@ -23,7 +49,38 @@ Everyone has an opinion on how generative AI is reshaping work, usually borrowed
   </figcaption>
 </figure>
 
-Mapping international AI exposure scores onto Argentina’s national household survey made the comparison possible for the first time across 443 validated occupations. The result lands right between the US and Brazil: roughly a quarter of Argentine employment sits in the top quintile of complementarity-adjusted exposure, while over 42% sits in the bottom two.
+<div class="overflow-x-auto">
+
+| Country | Year | AIOE &lt; p40 | AIOE &gt; p80 | C-AIOE &lt; p40 | C-AIOE &gt; p80 |
+| --- | --- | --- | --- | --- | --- |
+| Argentina | 2022 | 43.0% | 24.8% | 42.8% | 25.4% |
+| United Kingdom | 2022 | 24.1% | 38.0% | 36.0% | 28.4% |
+| United States | 2019 | 29.8% | 24.8% | 38.5% | 22.5% |
+| Brazil | 2022 | 49.0% | 20.7% | 44.0% | 22.8% |
+| Colombia | 2022 | 51.3% | 18.2% | 42.9% | 18.4% |
+| South Africa | 2019 | 52.0% | 19.2% | 45.2% | 23.1% |
+| India | 2018-19 | 70.4% | 9.8% | 72.1% | 6.8% |
+| Argentina (reliable only) | 2022 | 45.6% | 22.9% | 42.2% | 26.3% |
+
+</div>
+
+Methodological note: Percentiles are computed over the 583 ISCO-08 rows with scores in Pizzinelli et al. (2023), excluding armed forces. Argentine 2022 employment (EPH Q2) is allocated fractionally using estimated crosswalk probabilities. India is classified at 3 digits. Restricting Argentina to reliable codes (88.6% coverage in 2022) shifts C-AIOE from 42.8%/25.4% to 42.2%/26.3%.
+
+## ③ Argentine occupations & complementarity
+
+### Complementarity flattens the skill and informality gradients
+
+On raw technical exposure (AIOE), professional occupations score 0.93 points above unskilled jobs (6.49 vs. 5.56), and wage-earner informality drops from 52.1% below p40 to 16.8% above p80. High-skill jobs also have higher complementarity (θ = 0.626 vs. 0.491). Once θ is factored in, the skill slope vanishes under C-AIOE (4.44 vs. 4.54, a −0.10 gap) and the informality gap narrows to 39.6% vs. 33.1%.
+
+The web companion breaks these gradients down by skill level and exposure band (share of unregistered wage earners, no pension contributions, PP07H, across low (&lt;p40), middle (p40–p80), and high (&gt;p80) bands) and lets you search any of the 443 validated Argentine CNO-2001 occupations to inspect its scores, 2022 employment, and probabilistic mapping into ISCO-08.
+
+Source: Own calculations from EPH 2015 Q1+Q2 and 2022 Q2 (INDEC) and Pizzinelli et al. (2023). CNO-2001 descriptions and ISCO-08 group labels are translated from official INDEC and ILO taxonomies.
+
+## ④ Quarterly event study (2016–2025)
+
+### No statistically detectable shift three years after ChatGPT
+
+To test whether more exposed occupations diverged after ChatGPT launched in 2022 Q4, we estimate a quarterly event study over 436 occupations from 2016 Q2 to 2025 Q4 (normalized to 2022 Q3). None of the six post-shock averages differs statistically from zero at the 5% level, and none of the 78 post-shock quarterly coefficients is individually significant.
 
 <figure class="flex flex-col gap-gutter-xs">
   <div class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-white p-gutter-sm">
@@ -39,8 +96,38 @@ Mapping international AI exposure scores onto Argentina’s national household s
   </figcaption>
 </figure>
 
-The more surprising part is what happened next. Tracking nearly a decade of quarterly data (2016–2025) across employment, wages, hours, informality, and self-employment, there is no statistically significant divergence after ChatGPT launched—meaning any dramatic macro shift in Argentina hasn’t shown up in the data yet.
+<div class="overflow-x-auto">
 
-That gap between hype and evidence is what makes this work worth putting out in the open. Exposure tells you where AI *could* matter; time series keep the conversation honest about whether it already *does*.
+| Outcome variable | βpost | SE | p | MDE p40–p80 (corr.) | Pre-trend |
+| --- | --- | --- | --- | --- | --- |
+| Employment (ln) | −0.039 | 0.119 | 0.742 | 17.7% (22.8%) | No pre-trend |
+| Real hourly wage (ln) | +0.011 | 0.046 | 0.808 | 6.2% (8.0%) | Pre-trend detected (0.008) |
+| Nominal hourly wage | +0.014 | 0.045 | 0.757 | 6.1% (7.9%) | Pre-trend detected (0.011) |
+| Weekly hours | +0.090 | 1.083 | 0.934 | 1.61 h (2.07 h) | No pre-trend |
+| Informality rate | +0.022 | 0.025 | 0.382 | 3.39 pp (4.36 pp) | Pre-trend detected (0.029) |
+| Self-employment rate | −0.0001 | 0.0001 | 0.233 | 0.017 pp (0.021 pp) | No pre-trend |
 
-Explore the [interactive brief](https://lucas-vidmar.github.io/occupational-exposure-to-ai-in-argentina/?lang=en) or read the [paper, data, and replication code](https://github.com/lucas-vidmar/occupational-exposure-to-ai-in-argentina).
+</div>
+
+Note: βpost is the average of the 13 post-shock quarterly coefficients (2022 Q4–2025 Q4) per C-AIOE point, with standard errors clustered by occupation. Wage series cover 2017 Q1–2025 Q4 (8,744 cells, 316 occupations). MDE (80% power, two-sided 5%) compares p80 vs. p40; values in parentheses correct for measurement-error attenuation from CNO-2001 aggregation.
+
+## ⑤ Robustness & multiple testing
+
+### 152 specifications, no effect survives correction
+
+The null result holds when we shift the time window (including stopping before INDEC’s 2023 Q4 questionnaire expansion and 2024 Q4 sample redesign), run placebo dates in 2019 Q1 and 2020 Q1, drop the pandemic quarters, or add skill-by-time and routine-intensity controls. It also holds across public vs. private splits and 19 demographic and regional subgroups. Out of 152 specifications in total, only one gets a raw *p*-value below 0.05, and it disappears under Romano-Wolf, Benjamini-Hochberg, and Bonferroni adjustments.
+
+The single test with raw *p* &lt; 0.05 (public-sector informality, 2018 Q1–2025 Q4, p = 0.049) adjusts to 0.769 (Romano-Wolf), 0.984 (Benjamini-Hochberg), and 1.000 (Bonferroni). Zero of 152 specifications are significant after correction.
+
+## ⑥ Conclusions & economic reading
+
+### High technical exposure without an early aggregate shock
+
+Four economic mechanisms explain why 25.4% of employment can sit above p80 of C-AIOE without a detectable aggregate shift three years after late 2022:
+
+- **The productivity J-curve.** General-purpose technologies take years of workflow redesign, software integration, and worker training before moving aggregate employment, even when online freelance markets react much sooner.
+- **Technical vs. economic feasibility (I vs. I\*).** Technical exposure tracks what AI can assist on paper, not what firms find profitable to adopt. Low wages in dollars, tight credit, and high informality keep Argentina’s economic adoption threshold well below the US technical frontier.
+- **Adjustment inside the job.** Early adoption tends to rearrange tasks within existing occupations. Workers spend less time drafting or coding and more time checking outputs, while total headcount stays put.
+- **Consistent with Nordic register studies.** Administrative register studies in Finland, Norway, and Denmark also find zero or tiny aggregate employment and wage shifts in the first 2–3 years after ChatGPT. Our EPH panel rules out large shocks (&gt;22.8% in employment, &gt;8.0% in real wages), though smaller, gradual shifts remain possible.
+
+**Scope and interpretation.** AIOE and C-AIOE measure ex-ante technical exposure based on US occupational tasks. They do not measure realized AI adoption or forecast job losses. Similarly, a null event study does not prove AI has zero effect in Argentina; it sets the smallest relative shift our design can rule out over 2022 Q4–2025 Q4.
