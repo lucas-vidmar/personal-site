@@ -106,34 +106,28 @@ const ogImageUrl = new URL('/og.png', Astro.site ?? profile.siteUrl).toString();
         <slot />
 
         <footer class="pt-gutter-sm flex flex-col items-center gap-gutter-sm">
-          <div class="flex w-full items-baseline justify-between gap-gutter-md">
-            {
-              showBackHome ? (
-                <a
-                  href="/"
-                  class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant ink-link"
-                >
-                  &larr; back
-                </a>
-              ) : (
-                <a
-                  href="/llms.txt"
-                  class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant ink-link"
-                >
-                  llms.txt
-                </a>
-              )
-            }
-            {
-              showBackHome && (
-                <a
-                  href="/llms.txt"
-                  class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant ink-link"
-                >
-                  llms.txt
-                </a>
-              )
-            }
+          <div class="grid w-full grid-cols-3 items-baseline gap-gutter-md">
+            <div class="justify-self-start">
+              {
+                showBackHome && (
+                  <a
+                    href="/"
+                    class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant ink-link"
+                  >
+                    &larr; back
+                  </a>
+                )
+              }
+            </div>
+            <div class="justify-self-center">
+              <a
+                href="/llms.txt"
+                class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant ink-link"
+              >
+                llms.txt
+              </a>
+            </div>
+            <div></div>
           </div>
           <span class="group relative inline-flex">
             <svg
@@ -162,7 +156,7 @@ const ogImageUrl = new URL('/og.png', Astro.site ?? profile.siteUrl).toString();
             </svg>
             <span
               aria-hidden="true"
-              class="pointer-events-none absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap rounded-sm bg-light-primary px-2 py-1 font-body text-label-sm text-light-on-primary opacity-0 transition-opacity duration-150 dark:bg-dark-primary dark:text-dark-on-primary group-hover:opacity-100"
+              class="pointer-events-none absolute left-1/2 top-full mt-2 -translate-x-1/2 whitespace-nowrap rounded-sm bg-light-primary px-2 py-1 font-body text-label-sm text-light-on-primary opacity-0 transition-opacity duration-150 dark:bg-dark-primary dark:text-dark-on-primary group-hover:opacity-100"
             >
               Made by Lucas in BA
             </span>
