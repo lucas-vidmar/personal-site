@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import SideNav from '../../components/SideNav.astro';
 import { profile } from '../../data/profile';
 
 export async function getStaticPaths() {
@@ -28,54 +29,21 @@ const articleLd = {
   author: { '@type': 'Person', name: profile.name, url: profile.siteUrl },
 };
 const sections = headings.filter((heading) => heading.depth === 2);
-const hasSideNav = sections.length >= 2;
+const hasSections = sections.length >= 2;
 ---
 
 <BaseLayout
   title={`${title} — ${profile.name}`}
   description={summary}
   showBackHome={true}
-  sideNav={hasSideNav}
+  sideNav={true}
   ogType="article"
   publishedTime={publishedTime}
   jsonLd={articleLd}
 >
-  {
-    hasSideNav && (
-      <Fragment slot="sideNav">
-        <a href="/" class="side-back">
-          <span class="side-back-label">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="currentColor"
-              aria-hidden="true"
-              focusable="false"
-            >
-              <path
-                fill-rule="evenodd"
-                d="M5.293 12.707a1 1 0 0 1 0-1.414l5-5a1 1 0 1 1 1.414 1.414L8.414 11H18a1 1 0 1 1 0 2H8.414l3.293 3.293a1 1 0 0 1-1.414 1.414l-5-5Z"
-                clip-rule="evenodd"
-              />
-            </svg>
-            <span>Back</span>
-          </span>
-        </a>
-        <span class="side-title" data-side-title aria-hidden="true">
-          {title}
-        </span>
-        <nav aria-label="Sections" class="side-nav flex flex-col items-start gap-gutter-xs">
-          {sections.map((section) => (
-            <a href={`#${section.slug}`} class="side-link" data-side-link>
-              {section.text}
-            </a>
-          ))}
-        </nav>
-      </Fragment>
-    )
-  }
+  <Fragment slot="sideNav">
+    <SideNav title={title} sections={sections} />
+  </Fragment>
 
   <article class="flex flex-col gap-gutter-lg">
     <header class="flex flex-col gap-gutter-xs">
@@ -93,17 +61,13 @@ const hasSideNav = sections.length >= 2;
     </header>
 
     {
-      hasSideNav && (
+      hasSections && (
         <nav
           aria-label="Sections"
           class="side-scroll flex items-center gap-x-gutter-md whitespace-nowrap xl:hidden"
         >
           {sections.map((section) => (
-            <a
-              href={`#${section.slug}`}
-              class="side-link shrink-0"
-              data-side-link
-            >
+            <a href={`#${section.slug}`} class="side-link shrink-0" data-side-link>
               {section.text}
             </a>
           ))}
@@ -115,74 +79,4 @@ const hasSideNav = sections.length >= 2;
       <Content />
     </div>
   </article>
-
-  {
-    hasSideNav && (
-      <script is:inline>
-        (function () {
-          var links = Array.prototype.slice.call(document.querySelectorAll('[data-side-link]'));
-          if (!links.length) return;
-          var seen = {};
-          var sections = [];
-          links.forEach(function (a) {
-            var id = a.getAttribute('href').slice(1);
-            if (seen[id]) return;
-            seen[id] = true;
-            var el = document.getElementById(id);
-            if (el) sections.push(el);
-          });
-          if (!sections.length) return;
-
-          function setActive(id) {
-            links.forEach(function (a) {
-              var on = a.getAttribute('href') === '#' + id;
-              a.classList.toggle('active', on);
-              if (on) a.setAttribute('aria-current', 'location');
-              else a.removeAttribute('aria-current');
-            });
-          }
-
-          var titleEl = document.querySelector('[data-side-title]');
-          var pageTitle = document.querySelector('article h1');
-
-          function updateTitle() {
-            if (!titleEl || !pageTitle) return;
-            if (pageTitle.getBoundingClientRect().bottom < 0) titleEl.setAttribute('data-visible', '');
-            else titleEl.removeAttribute('data-visible');
-          }
-
-          function update() {
-            var marker = window.scrollY + window.innerHeight * 0.32;
-            var current = sections[0].id;
-            for (var i = 0; i < sections.length; i++) {
-              var top = sections[i].getBoundingClientRect().top + window.scrollY;
-              if (top <= marker) current = sections[i].id;
-            }
-            if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
-              current = sections[sections.length - 1].id;
-            }
-            setActive(current);
-            updateTitle();
-          }
-
-          var ticking = false;
-          window.addEventListener(
-            'scroll',
-            function () {
-              if (!ticking) {
-                ticking = true;
-                window.setTimeout(function () {
-                  update();
-                  ticking = false;
-                }, 80);
-              }
-            },
-            { passive: true }
-          );
-          window.addEventListener('resize', update);
-          update();
-        })();
-      </script>
-    )
-  }
 </BaseLayout>

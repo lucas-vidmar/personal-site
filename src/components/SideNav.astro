@@ -1,0 +1,122 @@
+---
+interface Section {
+  slug: string;
+  text: string;
+}
+
+interface Props {
+  title: string;
+  sections?: Section[];
+}
+
+const { title, sections = [] } = Astro.props;
+const hasSections = sections.length >= 2;
+---
+
+<Fragment>
+  <a href="/" class="side-back">
+    <span class="side-back-label">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+        fill="currentColor"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <path
+          fill-rule="evenodd"
+          d="M5.293 12.707a1 1 0 0 1 0-1.414l5-5a1 1 0 1 1 1.414 1.414L8.414 11H18a1 1 0 1 1 0 2H8.414l3.293 3.293a1 1 0 0 1-1.414 1.414l-5-5Z"
+          clip-rule="evenodd"
+        />
+      </svg>
+      <span>Back</span>
+    </span>
+  </a>
+  <span class="side-title" data-side-title aria-hidden="true">{title}</span>
+  {
+    hasSections && (
+      <nav aria-label="Sections" class="side-nav flex flex-col items-start gap-gutter-xs">
+        {sections.map((section) => (
+          <a href={`#${section.slug}`} class="side-link" data-side-link>
+            {section.text}
+          </a>
+        ))}
+      </nav>
+    )
+  }
+</Fragment>
+
+<script is:inline>
+  (function () {
+    function init() {
+      var links = Array.prototype.slice.call(document.querySelectorAll('[data-side-link]'));
+      var sections = [];
+      if (links.length) {
+        var seen = {};
+        links.forEach(function (a) {
+          var id = a.getAttribute('href').slice(1);
+          if (seen[id]) return;
+          seen[id] = true;
+          var el = document.getElementById(id);
+          if (el) sections.push(el);
+        });
+      }
+      var titleEl = document.querySelector('[data-side-title]');
+      var pageTitle = document.querySelector('article h1');
+      if (!sections.length && !titleEl) return;
+
+      function setActive(id) {
+        links.forEach(function (a) {
+          var on = a.getAttribute('href') === '#' + id;
+          a.classList.toggle('active', on);
+          if (on) a.setAttribute('aria-current', 'location');
+          else a.removeAttribute('aria-current');
+        });
+      }
+
+      function updateTitle() {
+        if (!titleEl || !pageTitle) return;
+        if (pageTitle.getBoundingClientRect().bottom < 0) titleEl.setAttribute('data-visible', '');
+        else titleEl.removeAttribute('data-visible');
+      }
+
+      function update() {
+        if (sections.length) {
+          var marker = window.scrollY + window.innerHeight * 0.32;
+          var current = sections[0].id;
+          for (var i = 0; i < sections.length; i++) {
+            var top = sections[i].getBoundingClientRect().top + window.scrollY;
+            if (top <= marker) current = sections[i].id;
+          }
+          if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+            current = sections[sections.length - 1].id;
+          }
+          setActive(current);
+        }
+        updateTitle();
+      }
+
+      var ticking = false;
+      window.addEventListener(
+        'scroll',
+        function () {
+          if (!ticking) {
+            ticking = true;
+            window.setTimeout(function () {
+              update();
+              ticking = false;
+            }, 80);
+          }
+        },
+        { passive: true }
+      );
+      window.addEventListener('resize', update);
+      update();
+    }
+
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+    else init();
+  })();
+</script>

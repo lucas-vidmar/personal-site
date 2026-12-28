@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import SideNav from '../../components/SideNav.astro';
 import { profile } from '../../data/profile';
 
 export async function getStaticPaths() {
@@ -12,15 +13,25 @@ export async function getStaticPaths() {
 }
 
 const { entry } = Astro.props;
-const { Content } = await render(entry);
+const { Content, headings } = await render(entry);
 const { title, subtitle, year, month, ongoing, summary, roles } = entry.data;
 const dateLabel =
   roles.length > 0
     ? `${roles[0].start} – ${ongoing ? 'present' : (roles[roles.length - 1].end ?? '')}`
     : [year, month].filter(Boolean).join('.');
+const sections = headings.filter((heading) => heading.depth === 2);
+const hasSections = sections.length >= 2;
 ---
 
-<BaseLayout title={`${title} — ${profile.name}`} description={summary} showBackHome={true}>
+<BaseLayout
+  title={`${title} — ${profile.name}`}
+  description={summary}
+  showBackHome={true}
+  sideNav={true}
+>
+  <Fragment slot="sideNav">
+    <SideNav title={title} sections={sections} />
+  </Fragment>
   <article class="flex flex-col gap-gutter-lg">
     <header class="flex flex-col gap-gutter-xs">
       <div class="flex items-baseline justify-between gap-gutter-md">
@@ -70,6 +81,21 @@ const dateLabel =
         </div>
       )}
     </header>
+
+    {
+      hasSections && (
+        <nav
+          aria-label="Sections"
+          class="side-scroll flex items-center gap-x-gutter-md whitespace-nowrap xl:hidden"
+        >
+          {sections.map((section) => (
+            <a href={`#${section.slug}`} class="side-link shrink-0" data-side-link>
+              {section.text}
+            </a>
+          ))}
+        </nav>
+      )
+    }
 
     <div class="prose-editorial">
       <Content />
