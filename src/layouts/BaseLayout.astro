@@ -87,7 +87,7 @@ const ogImageUrl = new URL('/og.png', Astro.site ?? profile.siteUrl).toString();
       >
         {
           sideNav && (
-            <aside class="hidden w-40 shrink-0 self-stretch xl:block" aria-label="Sections">
+            <aside class="hidden w-40 shrink-0 self-stretch xl:block">
               <div class="sticky top-8">
                 <slot name="sideNav" />
               </div>
