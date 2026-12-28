@@ -105,8 +105,8 @@ const ogImageUrl = new URL('/og.png', Astro.site ?? profile.siteUrl).toString();
 
         <slot />
 
-        <footer class="pt-gutter-sm grid grid-cols-3 items-center gap-gutter-md">
-          <div class="justify-self-start">
+        <footer class="pt-gutter-sm flex flex-col items-center gap-gutter-sm">
+          <div class="flex w-full items-baseline justify-between gap-gutter-md">
             {
               showBackHome ? (
                 <a
@@ -124,42 +124,6 @@ const ogImageUrl = new URL('/og.png', Astro.site ?? profile.siteUrl).toString();
                 </a>
               )
             }
-          </div>
-          <div class="flex justify-center">
-            <span class="group relative inline-flex">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="150 37.5 900 1012.5"
-                width="16"
-                height="18"
-                fill="currentColor"
-                role="img"
-                aria-label="Made by Lucas in BA"
-                class="block text-light-on-surface-variant dark:text-dark-on-surface-variant transition-colors group-hover:text-light-on-surface dark:group-hover:text-dark-on-surface"
-              >
-                <rect x="225" y="37.5" width="262.5" height="75" />
-                <rect x="487.5" y="112.5" width="75" height="112.5" />
-                <rect x="375" y="225" width="450" height="75" />
-                <rect x="300" y="300" width="75" height="75" />
-                <rect x="825" y="300" width="75" height="75" />
-                <rect x="225" y="375" width="750" height="75" />
-                <rect x="225" y="450" width="75" height="75" />
-                <rect x="900" y="450" width="75" height="75" />
-                <rect x="150" y="525" width="75" height="375" />
-                <rect x="975" y="525" width="75" height="375" />
-                <rect x="225" y="900" width="150" height="75" />
-                <rect x="825" y="900" width="150" height="75" />
-                <rect x="375" y="975" width="450" height="75" />
-              </svg>
-              <span
-                aria-hidden="true"
-                class="pointer-events-none absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap rounded-sm bg-light-primary px-2 py-1 font-body text-label-sm text-light-on-primary opacity-0 transition-opacity duration-150 dark:bg-dark-primary dark:text-dark-on-primary group-hover:opacity-100"
-              >
-                Made by Lucas in BA
-              </span>
-            </span>
-          </div>
-          <div class="justify-self-end">
             {
               showBackHome && (
                 <a
@@ -171,6 +135,38 @@ const ogImageUrl = new URL('/og.png', Astro.site ?? profile.siteUrl).toString();
               )
             }
           </div>
+          <span class="group relative inline-flex">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="150 37.5 900 1012.5"
+              width="16"
+              height="18"
+              fill="currentColor"
+              role="img"
+              aria-label="Made by Lucas in BA"
+              class="block text-light-on-surface-variant dark:text-dark-on-surface-variant transition-colors group-hover:text-light-on-surface dark:group-hover:text-dark-on-surface"
+            >
+              <rect x="225" y="37.5" width="262.5" height="75" />
+              <rect x="487.5" y="112.5" width="75" height="112.5" />
+              <rect x="375" y="225" width="450" height="75" />
+              <rect x="300" y="300" width="75" height="75" />
+              <rect x="825" y="300" width="75" height="75" />
+              <rect x="225" y="375" width="750" height="75" />
+              <rect x="225" y="450" width="75" height="75" />
+              <rect x="900" y="450" width="75" height="75" />
+              <rect x="150" y="525" width="75" height="375" />
+              <rect x="975" y="525" width="75" height="375" />
+              <rect x="225" y="900" width="150" height="75" />
+              <rect x="825" y="900" width="150" height="75" />
+              <rect x="375" y="975" width="450" height="75" />
+            </svg>
+            <span
+              aria-hidden="true"
+              class="pointer-events-none absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap rounded-sm bg-light-primary px-2 py-1 font-body text-label-sm text-light-on-primary opacity-0 transition-opacity duration-150 dark:bg-dark-primary dark:text-dark-on-primary group-hover:opacity-100"
+            >
+              Made by Lucas in BA
+            </span>
+          </span>
         </footer>
       </main>
     </div>
