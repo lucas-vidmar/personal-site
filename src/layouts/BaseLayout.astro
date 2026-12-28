@@ -6,6 +6,7 @@ interface Props {
   title?: string;
   description?: string;
   showBackHome?: boolean;
+  sideNav?: boolean;
   ogType?: string;
   publishedTime?: string;
   jsonLd?: Record<string, unknown>;
@@ -15,6 +16,7 @@ const {
   title = profile.name,
   description = profile.description,
   showBackHome = false,
+  sideNav = false,
   ogType = 'website',
   publishedTime,
   jsonLd,
@@ -74,10 +76,23 @@ const ogImageUrl = new URL('/og.png', Astro.site ?? profile.siteUrl).toString();
   <body
     class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-light-primary dark:selection:bg-dark-primary selection:text-light-on-primary dark:selection:text-dark-on-primary"
   >
-    <div
-      class="min-h-screen w-full flex justify-center px-page-margin pt-gutter-xl pb-section sm:pt-24 sm:pb-24"
-    >
-      <main class="w-full max-w-xl flex flex-col gap-gutter-lg sm:gap-gutter-xl">
+    <div class="min-h-screen w-full px-page-margin pt-gutter-xl pb-section sm:pt-24 sm:pb-24">
+      <div
+        class:list={[
+          'mx-auto flex w-full justify-center',
+          sideNav ? 'max-w-xl items-start gap-gutter-xl xl:max-w-5xl' : 'max-w-xl',
+        ]}
+      >
+        {
+          sideNav && (
+            <aside class="hidden w-48 shrink-0 xl:block" aria-label="Sections">
+              <div class="sticky top-24">
+                <slot name="sideNav" />
+              </div>
+            </aside>
+          )
+        }
+        <main class="w-full min-w-0 max-w-xl flex flex-col gap-gutter-lg sm:gap-gutter-xl">
         <header class="flex items-baseline justify-between gap-gutter-md">
           {
             showBackHome ? (
@@ -162,7 +177,13 @@ const ogImageUrl = new URL('/og.png', Astro.site ?? profile.siteUrl).toString();
             </span>
           </span>
         </footer>
-      </main>
+        </main>
+        {
+          sideNav && (
+            <div class="hidden w-48 shrink-0 xl:block" aria-hidden="true" />
+          )
+        }
+      </div>
     </div>
 
     <script is:inline>

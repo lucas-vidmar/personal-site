@@ -110,13 +110,31 @@
   @apply underline underline-offset-2 decoration-light-outline-variant dark:decoration-dark-outline-variant hover:bg-light-primary dark:hover:bg-dark-primary hover:text-light-on-primary dark:hover:text-dark-on-primary hover:no-underline focus-visible:bg-light-primary dark:focus-visible:bg-dark-primary focus-visible:text-light-on-primary dark:focus-visible:text-dark-on-primary focus-visible:no-underline focus-visible:outline-none;
 }
 
+/* Side section nav on thought pages */
+.side-link {
+  @apply w-fit font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant transition-colors hover:bg-light-primary dark:hover:bg-dark-primary hover:text-light-on-primary dark:hover:text-dark-on-primary focus-visible:bg-light-primary dark:focus-visible:bg-dark-primary focus-visible:text-light-on-primary dark:focus-visible:text-dark-on-primary focus-visible:outline-none;
+}
+
+.side-link.active {
+  @apply font-medium text-light-on-surface dark:text-dark-on-surface;
+}
+
+.side-scroll {
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.side-scroll::-webkit-scrollbar {
+  display: none;
+}
+
 /* Editorial prose styles for Markdown / MDX detail pages */
 .prose-editorial {
   @apply flex flex-col gap-gutter-md font-body text-body-md text-light-on-surface dark:text-dark-on-surface text-pretty;
 }
 
 .prose-editorial h2 {
-  @apply mt-gutter-sm font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface;
+  @apply mt-gutter-sm font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface scroll-mt-gutter-xl;
 }
 
 .prose-editorial h3 {
@@ -177,4 +195,10 @@
 
 .prose-editorial td {
   @apply py-gutter-xs pr-gutter-sm border-b border-light-outline-variant/60 dark:border-dark-outline-variant/60 text-light-on-surface dark:text-dark-on-surface tabular-nums;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
