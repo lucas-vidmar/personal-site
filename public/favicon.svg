@@ -1,13 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
   <rect width="32" height="32" rx="6" fill="#111111" />
-  <text
-    x="16"
-    y="21"
-    text-anchor="middle"
-    fill="#FFFFFF"
-    font-family="Noto Sans, system-ui, -apple-system, sans-serif"
-    font-size="14"
-    font-weight="500"
-    letter-spacing="-0.5"
-  >LV</text>
+  <g fill="#FFFFFF" transform="translate(16 16) scale(0.0197531) translate(-600 -543.75)">
+    <rect x="225" y="37.5" width="262.5" height="75" />
+    <rect x="487.5" y="112.5" width="75" height="112.5" />
+    <rect x="375" y="225" width="450" height="75" />
+    <rect x="300" y="300" width="75" height="75" />
+    <rect x="825" y="300" width="75" height="75" />
+    <rect x="225" y="375" width="750" height="75" />
+    <rect x="225" y="450" width="75" height="75" />
+    <rect x="900" y="450" width="75" height="75" />
+    <rect x="150" y="525" width="75" height="375" />
+    <rect x="975" y="525" width="75" height="375" />
+    <rect x="225" y="900" width="150" height="75" />
+    <rect x="825" y="900" width="150" height="75" />
+    <rect x="375" y="975" width="450" height="75" />
+  </g>
 </svg>
