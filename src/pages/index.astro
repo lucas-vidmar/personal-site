@@ -167,7 +167,7 @@ const thoughtRows = thoughtEntries.map((entry) => {
                   {month ?? ''}
                 </span>
                 <div class="flex flex-col gap-gutter-xs sm:contents">
-                  <div class="flex items-baseline gap-gutter-sm">
+                  <div class="flex flex-wrap items-baseline gap-gutter-sm">
                     <a
                       href={`/work/${entry.id}`}
                       class:list={[
@@ -188,15 +188,20 @@ const thoughtRows = thoughtEntries.map((entry) => {
                   {roles.length > 0 ? (
                     <ul class="flex flex-col gap-gutter-xs sm:text-right">
                       {[...roles].reverse().map((role, idx) => (
-                        <li
-                          class:list={[
-                            'font-body text-body-sm',
-                            idx === 0
-                              ? 'text-light-on-surface dark:text-dark-on-surface'
-                              : 'text-light-on-surface-variant dark:text-dark-on-surface-variant',
-                          ]}
-                        >
-                          {role.title}
+                        <li class="flex flex-col gap-gutter-xs sm:flex-row sm:flex-wrap sm:items-baseline sm:justify-end sm:gap-x-gutter-sm sm:gap-y-0">
+                          <span
+                            class:list={[
+                              'font-body text-body-sm',
+                              idx === 0
+                                ? 'text-light-on-surface dark:text-dark-on-surface'
+                                : 'text-light-on-surface-variant dark:text-dark-on-surface-variant',
+                            ]}
+                          >
+                            {role.title}
+                          </span>
+                          <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums whitespace-nowrap">
+                            {role.start} – {role.end ?? 'present'}
+                          </span>
                         </li>
                       ))}
                     </ul>
