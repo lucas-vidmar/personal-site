@@ -29,7 +29,7 @@ const thoughts = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/thoughts' }),
   schema: z.object({
     title: z.string(),
-    type: z.enum(['article', 'reflection', 'paper', 'lab', 'resource']),
+    type: z.enum(['article', 'reflection', 'paper', 'lab', 'project', 'resource']),
     year: z.string(),
     month: z.string(),
     order: z.number().default(100),

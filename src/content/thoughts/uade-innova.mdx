@@ -1,11 +1,15 @@
 ---
 title: UADE Innova
-type: lab
+type: project
 year: "2026"
-month: "12"
+month: "04"
 order: 3
 summary: An AI study workspace that turns scattered course materials into summaries, concept maps, podcasts, quizzes, and citation-backed answers.
 ---
+
+By the middle of any semester, course knowledge is buried across slide decks, PDFs, and hours of recorded lectures. Students spend much of their study time searching for the one explanation they need, and when they turn to generic chatbots, they get confident answers that don’t match what the course actually teaches.
+
+UADE Innova pulls all of that into a single workspace built around the instructor’s own material. When a student asks a question, they choose exactly which lectures to query. Every answer points back to the specific slide or timestamp it came from.
 
 <figure class="flex flex-col gap-gutter-xs">
   <img
@@ -15,13 +19,19 @@ summary: An AI study workspace that turns scattered course materials into summar
     loading="lazy"
   />
   <figcaption class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
-    Student study workspace: chat answers only from the selected lectures (concept preview)
+    Student study workspace — source-scoped chat grounded in selected lectures (concept preview)
   </figcaption>
 </figure>
 
-By the middle of any semester, course knowledge is buried across slide decks, PDFs, and hours of recorded lectures. Students spend half their study time searching for the one explanation they need, and when they turn to generic chatbots, they get confident answers that don’t match what the course actually teaches.
+## Why we built it
 
-UADE Innova pulls all of that into a single workspace built around the instructor’s own material. When a student asks a question, they choose exactly which lectures to query, and every answer points back to the specific slide or timestamp it came from, so nothing has to be taken on faith.
+As part of the newly formed AI Board for the university, one of the problems we had to tackle was how students were interacting with different AI tools. In early 2026, there were many inference providers and just as many tool providers. According to a university-wide survey we ran, most students were using ChatGPT, Gemini, or Claude, along with a handful of more advanced tools for software engineering students. One of the most popular tools at the time was NotebookLM, which later became Gemini Notebook. The problem with Gemini Notebook was that it lacked a few aspects we wanted to control from the university’s standpoint.
+
+The first was that its usage was entirely up to the student. Students who didn’t know the platform existed, or simply didn’t know how to use it, were at a disadvantage compared to those who did. The second, and the main one I think when designing this process, was that we wanted a centralized knowledge base for all agentic responses within a given class.
+
+Using a centralized platform lets the university decide which materials go into each answer, including textbooks, class notes, and the class descriptions we already get from transcribing every lecture. That idea became UADE Innova: a student dashboard that keeps everything in one place, works from natural-language questions, and handles most requests, while giving teachers visibility into what students are asking about and where the class can be improved in real time.
+
+## From lecture to study kit
 
 <figure class="flex flex-col gap-gutter-xs">
   <img
@@ -30,12 +40,14 @@ UADE Innova pulls all of that into a single workspace built around the instructo
     class="w-full h-auto rounded border border-light-outline-variant dark:border-dark-outline-variant"
     loading="lazy"
   />
-  <figcaption class="font-body text-body-sm text-light-on-surface-variant dark:border-dark-on-surface-variant">
+  <figcaption class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
     Every uploaded lecture turns into a summary, concept map, recap podcast, and quiz (concept preview)
   </figcaption>
 </figure>
 
-The same class recording only needs to be ingested once. From there, it turns into a structured recap: a written summary, a visual concept map, an audio podcast for the commute, and practice questions. Instructors keep editorial control over what students see.
+The same class recording only needs to be ingested once. From there, it becomes a structured recap: a written summary, visual concept map, audio podcast, and practice questions. Instructors keep editorial control. Each lecture and its derivatives move through draft, pending review, and published states, with author, date, and reason recorded, and nothing reaches students until a teacher publishes it.
+
+## The teaching feedback loop
 
 <figure class="flex flex-col gap-gutter-xs">
   <img
@@ -49,6 +61,14 @@ The same class recording only needs to be ingested once. From there, it turns in
   </figcaption>
 </figure>
 
-On the teaching side, those interactions become a feedback loop: instead of finding out after the midterm which concepts didn’t land, faculty can see which topics students are asking about most and step in early.
+Instead of finding out after the midterm which concepts didn’t land, faculty can see which topics students are asking about most, review reported answers, correct transcripts, weight source types, and step in early. Directors see adoption, assistant reliability, and prompt-version satisfaction across the institution. An additive academic-risk score built from inactivity, queries, and attendance flags medium- and high-risk students for intervention.
 
-Try the [live prototype](https://agreeable-beach-002ff0c0f.6.azurestaticapps.net) or browse the [code & wiki](https://github.com/lucas-vidmar/uade-innova).
+## Under the hood
+
+The prototype is a lightweight browser app backed by serverless APIs and managed cloud services. Uploaded materials trigger a pipeline that extracts and chunks text, generates embeddings, and indexes it for retrieval. Students choose the lectures and bibliography a question can draw from, and answers stream back with numbered sources that point to the underlying material.
+
+Access follows enrollment and four roles: student, teacher, director, and technical admin. Students consent to AI use per conversation. Retiring a source hides it from answers without deleting it, prompts are versioned and compared by satisfaction, and operations rely on centralized logging and secrets management.
+
+## Project
+
+Browse the [code & wiki](https://github.com/lucas-vidmar/uade-innova).
