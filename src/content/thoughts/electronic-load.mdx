@@ -21,7 +21,7 @@ If you want to know whether a power supply actually holds up under stress, or ho
   </figcaption>
 </figure>
 
-I built one from scratch: a bench-sized DC electronic load with a custom two-layer PCB, a 3D printed enclosure, active cooling with two fans, a front panel with a screen and rotary encoder, and a web interface over Wi-Fi. The design target was 100 V, 20 A and 600 W. The bench confirmed 200 W continuous, and the gap between those two numbers is most of the engineering story.
+I built one from scratch: a bench-sized DC electronic load with a custom two-layer PCB, a 3D printed enclosure, active cooling with two fans, a front panel with a screen and rotary encoder, and a web interface over Wi-Fi. The design target was 100 V, 20 A and 600 W. The bench confirmed 200 W continuous, and the gap between those two numbers is most of the story.
 
 <figure class="flex flex-col gap-gutter-xs">
   <img
@@ -37,122 +37,13 @@ I built one from scratch: a bench-sized DC electronic load with a custom two-lay
 
 ## What it does
 
-The load absorbs current from whatever is connected to its DUT terminals and holds it at a setpoint, in four modes: constant current (CC), constant voltage (CV), constant resistance (CR) and constant power (CP). That covers the usual bench questions: how a supply behaves at full load, how a battery discharges, whether a regulator survives a short, how much energy a power bank really stores.
+The load does one simple thing: it absorbs current from whatever you connect to its terminals and holds it steady, so you can see how the source behaves under a real load. Turn the encoder to pick one of four modes: a fixed current, a fixed voltage, a fixed resistance or a fixed power. That is enough to test a power supply at full load, run a battery down, see what a regulator does into a short, or measure how much energy a power bank really stores.
 
-Set the mode and the value with the rotary encoder, watch voltage, current, power and temperature update on the screen, or open the web interface over Wi-Fi to change parameters, start a timed run, read accumulated energy and follow the fan speed while a test runs. Voltage can be sensed at the terminals (local) or right at the device under test (remote) through a small relay, which matters once 20 A starts eating volts across the cable and connector drops.
+The screen shows voltage, current, power and temperature while the test runs. Open the web interface over Wi-Fi and you get the same live readings in a browser, plus a run timer, energy counting and fan status. A small relay lets you measure the voltage right at the device instead of at the terminals, which matters once high current starts eating volts across the cables.
 
 ## How it works
 
-The regulation loop is analog, and the microcontroller sets the reference and supervises it. Four power MOSFETs in parallel carry the load current, and each branch is measured across a 100 mΩ shunt. For CC mode an op-amp compares the shunt voltage with the DAC setpoint and drives the gates; for CV mode an analog switch hands the loop a divided sample of the DUT voltage instead. The ESP32 reads everything back through a 16-bit ADC over I²C, runs the mode logic, limits and user interface, and adjusts the setpoint through a 12-bit DAC whose range is scaled down to the 0 to 500 mV the loop needs.
-
-<figure class="flex flex-col gap-gutter-xs">
-  <div class="overflow-x-auto">
-  <svg
-    viewBox="0 0 720 500"
-    role="img"
-    aria-label="Block diagram of the electronic load: ESP32 commands a 12-bit DAC and analog switch that drive the MOSFET power stage, while voltage and current sense amplifiers feed a 16-bit ADC back to the ESP32"
-    class="w-full min-w-[660px] h-auto"
-    font-size="11"
-    fill="currentColor"
-  >
-    <defs>
-      <marker id="el-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-        <path d="M0,0 L10,5 L0,10 z" fill="currentColor" />
-      </marker>
-    </defs>
-    <g fill-opacity="0.04" stroke="currentColor" stroke-opacity="0.4" stroke-width="1">
-      <rect x="14" y="14" width="150" height="54" rx="4" />
-      <rect x="14" y="82" width="150" height="54" rx="4" />
-      <rect x="214" y="40" width="140" height="76" rx="4" />
-      <rect x="404" y="40" width="140" height="76" rx="4" />
-      <rect x="594" y="40" width="112" height="76" rx="4" />
-      <rect x="420" y="178" width="286" height="92" rx="4" />
-      <rect x="60" y="178" width="170" height="92" rx="4" />
-      <rect x="420" y="290" width="286" height="52" rx="4" />
-      <rect x="420" y="360" width="286" height="52" rx="4" />
-      <rect x="214" y="320" width="140" height="84" rx="4" />
-      <rect x="14" y="448" width="692" height="40" rx="4" />
-    </g>
-    <g stroke="currentColor" stroke-opacity="0.6" stroke-width="1.2" fill="none">
-      <path d="M164,46 L210,64" marker-end="url(#el-arrow)" />
-      <path d="M164,110 L210,92" marker-end="url(#el-arrow)" />
-      <path d="M354,78 L400,78" marker-end="url(#el-arrow)" />
-      <path d="M544,78 L590,78" marker-end="url(#el-arrow)" />
-      <path d="M650,116 L650,174" marker-end="url(#el-arrow)" />
-      <path d="M230,224 L416,224" marker-end="url(#el-arrow)" />
-      <path d="M110,270 L110,430 L400,430 L400,386 L416,386" marker-end="url(#el-arrow)" />
-      <path d="M650,270 L650,286" marker-end="url(#el-arrow)" />
-      <path d="M420,316 L356,338" marker-end="url(#el-arrow)" />
-      <path d="M420,386 L356,380" marker-end="url(#el-arrow)" />
-      <path d="M284,320 L284,120" marker-end="url(#el-arrow)" stroke-dasharray="4 3" />
-    </g>
-    <g text-anchor="middle">
-      <text x="89" y="36" font-weight="600">Front panel</text>
-      <text x="89" y="52" fill-opacity="0.75">display + encoder</text>
-      <text x="89" y="104" font-weight="600">Web UI</text>
-      <text x="89" y="120" fill-opacity="0.75">Wi-Fi + WebSocket</text>
-      <text x="284" y="62" font-weight="600">ESP32</text>
-      <text x="284" y="78" fill-opacity="0.75">state machine, limits</text>
-      <text x="284" y="92" fill-opacity="0.75">fan PID</text>
-      <text x="474" y="62" font-weight="600">DAC MCP4725</text>
-      <text x="474" y="78" fill-opacity="0.75">12-bit, 4.096 V ref</text>
-      <text x="474" y="92" fill-opacity="0.75">1 mV steps</text>
-      <text x="650" y="64" font-weight="600">ADG1334</text>
-      <text x="650" y="80" fill-opacity="0.75">CC / CV</text>
-      <text x="650" y="94" fill-opacity="0.75">switch</text>
-      <text x="563" y="200" font-weight="600">Power stage</text>
-      <text x="563" y="218" fill-opacity="0.75">4 x MOSFET in parallel, 100 mΩ shunts</text>
-      <text x="563" y="234" fill-opacity="0.75">analog loop drives the gates</text>
-      <text x="145" y="200" font-weight="600">DUT terminals</text>
-      <text x="145" y="218" fill-opacity="0.75">0-100 V, 0-20 A</text>
-      <text x="145" y="234" fill-opacity="0.75">banana jacks</text>
-      <text x="563" y="310" font-weight="600">Current sense</text>
-      <text x="563" y="326" fill-opacity="0.75">4-branch differential amp, gain 2.55</text>
-      <text x="563" y="380" font-weight="600">Voltage sense</text>
-      <text x="563" y="396" fill-opacity="0.75">25:1 differential amp, local / remote relay</text>
-      <text x="284" y="350" font-weight="600">ADS1115</text>
-      <text x="284" y="366" fill-opacity="0.75">16-bit ADC, I²C</text>
-      <text x="284" y="382" fill-opacity="0.75">telemetry</text>
-      <text x="360" y="470" font-weight="600">Power: 12 V in, reverse-polarity MOSFET, 9 V, 5 V, -5 V, 4.096 V reference</text>
-    </g>
-    <g fill-opacity="0.75">
-      <text x="352" y="212" text-anchor="middle">load current</text>
-      <text x="150" y="424" text-anchor="start">V sense leads</text>
-      <text x="642" y="282" text-anchor="end">shunt voltage</text>
-      <text x="292" y="304" text-anchor="start">V, I readings</text>
-    </g>
-  </svg>
-  </div>
-  <figcaption class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
-    Signal chain: analog loop for speed, digital supervision for modes, limits and measurement
-  </figcaption>
-</figure>
-
-A few details that took real design work:
-
-- At power-up the DAC comes out of reset at mid-scale, which is faster than the ESP32 boot sequence. An analog switch keeps the gate command at ground until firmware has set a valid value.
-- The voltage channel uses a zero-drift differential amplifier and a 25:1 divider so 100 V at the DUT lands at 4 V at the ADC. Local or remote sensing is selected with a signal relay.
-- All analog telemetry goes through a 16-bit ADS1115, and the ESP32 talks I²C across 3.3 V to 5 V level shifters.
-- The internal supply is a chain: 12 V in, reverse-polarity protection with a MOSFET, then 9 V, 5 V, an ICL7660 for -5 V, and a dedicated 4.096 V reference for the DAC.
-- The firmware went through 16 versioned releases from mid-2024 to mid-2025: an LVGL interface on the TFT display, the web UI with WebSockets, timer and energy measurement, safety limits with popup messages, and a PID loop that keeps the fans at a 46 °C setpoint.
-
-## The numbers
-
-<div class="overflow-x-auto">
-
-| | Design target | On the bench |
-| --- | --- | --- |
-| Operating range | 0-100 V, 0-20 A | same limits |
-| Power | 600 W | 200 W continuous, 350 W with thermal work |
-| Modes | CC, CV, CR, CP | all four implemented |
-| Setpoint path | 12-bit DAC, 4.096 V reference | 1 mV steps, scaled to 0-500 mV for the control loop |
-| Measurement | 16-bit ADC, I²C | 25:1 voltage divider, gain 2.55 current sense |
-| Power stage | 4 MOSFETs in parallel | 100 mΩ shunts, 100 Ω gate resistors |
-| Cooling | heatsink + 2 fans | thermal model 210 W, 200 W stress test at ~100 °C on the transistor cases |
-| PCB | 2 layers, 12 x 15 cm | KiCad, IPC-2221 trace widths, assembled by JLCPCB |
-| Enclosure | 5 PETG printed parts | SolidWorks, 3 design iterations, front panel with screen, encoder, fuse, switch and banana jacks |
-
-</div>
+Inside, the electronic load is basically a very fast, very controllable variable resistor. A bank of power transistors absorbs the current, and an analog loop keeps it pinned to the value you dialed in. A small microcontroller runs the rest: it reads the encoder, paints the screen, serves the web page, watches the safety limits and nudges the analog loop toward the setpoint. Keeping the fast regulation analog and everything else digital is what makes it both stable and easy to live with.
 
 <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md items-start">
   <figure class="flex flex-col gap-gutter-xs">
@@ -165,7 +56,7 @@ A few details that took real design work:
       />
     </div>
     <figcaption class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-center">
-      Top side: power stage, connectors, control electronics
+      Top side: connectors, power stage, control electronics
     </figcaption>
   </figure>
 
@@ -179,97 +70,29 @@ A few details that took real design work:
       />
     </div>
     <figcaption class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-center">
-      Bottom side: two-layer layout, wide traces for the 20 A path
+      Bottom side: two-layer layout
     </figcaption>
   </figure>
 </div>
 
-<figure class="flex flex-col gap-gutter-xs">
-  <div class="overflow-x-auto">
-  <svg
-    viewBox="0 0 640 390"
-    role="img"
-    aria-label="Operating envelope chart: current against voltage showing the 600 W design target, 350 W with thermal work, and 200 W continuous measured"
-    class="w-full min-w-[520px] h-auto"
-    font-size="11"
-    fill="currentColor"
-  >
-    <g stroke="currentColor" stroke-opacity="0.15" stroke-width="1">
-      <line x1="56" y1="47.3" x2="616" y2="47.3" />
-      <line x1="56" y1="115.5" x2="616" y2="115.5" />
-      <line x1="56" y1="183.6" x2="616" y2="183.6" />
-      <line x1="56" y1="251.8" x2="616" y2="251.8" />
-    </g>
-    <g stroke="currentColor" stroke-opacity="0.25" stroke-width="1">
-      <line x1="168" y1="20" x2="168" y2="320" />
-      <line x1="280" y1="20" x2="280" y2="320" />
-      <line x1="392" y1="20" x2="392" y2="320" />
-      <line x1="504" y1="20" x2="504" y2="320" />
-    </g>
-    <g stroke="currentColor" stroke-opacity="0.7" stroke-width="1.2" fill="none">
-      <path d="M56,20 L56,320 L620,320" />
-    </g>
-    <g fill="none" stroke-width="1.6">
-      <path
-        d="M56,47.3 L224,47.3 L257.6,92.7 L302.4,134 L347.2,162.6 L392,183.6 L436.8,199.7 L481.6,212.4 L526.4,222.6 L571.2,231.1 L616,238.2"
-        stroke="currentColor"
-        stroke-opacity="0.55"
-        stroke-dasharray="6 4"
-      />
-      <path
-        d="M56,47.3 L154,47.3 L187.6,117 L232.4,168.5 L277.2,199.2 L322,219.5 L366.8,234 L411.6,244.9 L456.4,253.2 L501.2,260 L546,265.5 L590.8,270.1 L616,272.3"
-        stroke="currentColor"
-        stroke-opacity="0.75"
-        stroke-dasharray="2 4"
-      />
-      <path
-        d="M56,47.3 L112,47.3 L145.6,149.6 L179.2,196 L212.8,222.6 L246.4,239.8 L280,251.8 L313.6,260.7 L347.2,267.5 L380.8,273 L414.4,277.5 L448,281 L481.6,284.1 L515.2,286.7 L548.8,289 L582.4,291 L616,292.7"
-        stroke="currentColor"
-        stroke-width="2"
-      />
-    </g>
-    <g fill-opacity="0.75">
-      <text x="56" y="336" text-anchor="middle">0</text>
-      <text x="168" y="336" text-anchor="middle">20</text>
-      <text x="280" y="336" text-anchor="middle">40</text>
-      <text x="392" y="336" text-anchor="middle">60</text>
-      <text x="504" y="336" text-anchor="middle">80</text>
-      <text x="616" y="336" text-anchor="middle">100</text>
-      <text x="48" y="324" text-anchor="end">0</text>
-      <text x="48" y="255" text-anchor="end">5</text>
-      <text x="48" y="187" text-anchor="end">10</text>
-      <text x="48" y="119" text-anchor="end">15</text>
-      <text x="48" y="51" text-anchor="end">20</text>
-      <text x="338" y="366" text-anchor="middle">Load voltage (V)</text>
-      <text x="18" y="170" text-anchor="middle" transform="rotate(-90 18 170)">Load current (A)</text>
-    </g>
-    <g font-size="11">
-      <text x="344" y="146" fill-opacity="0.75">600 W design target</text>
-      <text x="344" y="212" fill-opacity="0.8">350 W with thermal work</text>
-      <text x="344" y="256" font-weight="600">200 W continuous</text>
-    </g>
-  </svg>
-  </div>
-  <figcaption class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
-    Operating envelope: voltage and current limits are the same in every case, power is the ceiling that changed
-  </figcaption>
-</figure>
+A few choices in the design were there to make it trustworthy on a bench:
 
-Costs stayed in a different league from the commercial units we benchmarked. The full bill of materials, including the heatsink, fans, printed enclosure, shipping and import duties (31% of the total), was USD 938 in mid-2024. The PCB, component population and shipping from JLCPCB came to USD 204 per assembled unit. For reference, the cheapest comparable unit in our survey was a Chroma 63103A (60 A, 80 V, 300 W) at around USD 1,485, and a Keysight N3303A (10 A, 240 V, 250 W) went for about USD 2,779.
+- It measures voltage and current on their own sensing paths, so the numbers on screen are measured, not assumed.
+- Remote sensing keeps the voltage reading honest under heavy load.
+- It watches temperature, runs the fans as needed and refuses to go past what the cooling can survive.
+- After a one-time trim against bench instruments, firmware corrects the leftover measurement error.
 
 ## What broke on the bench
 
-The first boards arrived from JLCPCB in good shape and then spent a few weeks teaching us things the schematic never showed:
+The first boards arrived, and then spent a few weeks teaching lessons the design never showed:
 
-- **Dead on power-up.** The 3.3 V regulator footprint had the wrong pinout and shorted its output to ground. It was replaced with the right regulator.
-- **DAC full scale missed.** The two trim branches that adjusted CC and CV shared current: touching one moved the other, so 4.096 V at the DAC no longer produced the 0.5 V the loop expected. We retrimmed with CC as priority and CV improved as a side effect. The clean fix for the next revision is a buffer op-amp per branch.
-- **UART noise in the analog switch.** Reading the switch's control line picked up the UART traffic on shared traces; cutting and rerouting the tracks on the assembled board fixed it.
-- **The input fuse.** A small short in the DC jack took the fuse, which we bridged with a wire to keep testing. A proper fuse holder and jack are on the list.
-- **Mounting the heatsink.** The finned sink was impossible to drill and the power transistors were soldered too well to lift and re-seat, so the transistors ended up on stacked insulating ceramic pads with thermal paste under the sink.
-- **Fan control.** 3.3 V at the gate did not switch the MOSFETs, 12 V switched them but with weak airflow, and one of the two PWM pins turned out to be dead. Final arrangement: both fans powered from the rail, both driven by the one working PWM pin, speed set by the firmware PID loop and tuned by hand at 100 W and 200 W.
-- **Calibration.** Potentiometers did the coarse trim; the rest came from measuring each channel against bench instruments and fitting a line to the residual error, then applying that correction in firmware. Voltage error was mostly a constant offset near 0.33 V; current error was a straight line that grew with load. Both were linear enough for an affine fit to absorb most of the error.
-
-The parts that went right are worth as much: the analog loop, the level shifting, the thermal sensing and the fan PID all held up once they were trimmed. The 200 W stress test ran stable with the transistor cases near 100 °C, close to the 116 °C the thermal model predicted for that stack.
+- **Dead on power-up.** A regulator footprint was wrong and shorted its output to ground. Swapped the part and the board came alive.
+- **The trims fought each other.** Adjusting the current calibration also moved the voltage calibration, because both shared a divider. Retrimmed, and a cleaner fix is on the list for the next revision.
+- **A switch line picked up serial noise.** The mode switch control line shared traces with the serial port; cutting and rerouting those traces on the finished board fixed it.
+- **A short in the power jack.** It blew the input fuse, which got bridged with a wire to keep testing. A proper fuse and jack are still pending.
+- **Mounting the heatsink.** The fins were impossible to drill and the transistors were soldered too well to move, so they ended up on stacked insulating pads with thermal paste.
+- **Fan control.** Switching the fans with transistors did not work at 3.3 V, and one of the two speed control pins was dead. They now run straight from the supply and share the one working control pin, with a software loop tuned by hand at 100 W and 200 W.
+- **Calibration.** The pots got the coarse trim; the rest came from measuring against bench instruments and fitting a line to the leftover error. It was mostly a constant offset, so that was easy to take out in firmware.
 
 <figure class="flex flex-col gap-gutter-xs">
   <img
@@ -279,12 +102,14 @@ The parts that went right are worth as much: the analog loop, the level shifting
     loading="lazy"
   />
   <figcaption class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
-    Heatsink and fan assembly on top of the board, inside the printed PETG enclosure
+    Heatsink and fan assembly on top of the board, inside the printed enclosure
   </figcaption>
 </figure>
 
 ## Where it landed
 
-The design asked for 600 W, the thermal model gave the chosen heatsink and two fans about 210 W, and the bench gave 200 W continuous. That is not a small miss, and saying it plainly is part of the build log: the 600 W envelope assumed a thermal path we never managed to assemble on this board. Stacked ceramic pads under strongly soldered transistors cost more thermal resistance than the model did, and the only honest way to close the gap is a mechanical revision: transistor footprints placed on the heatsink side, a machined interface, and a fan stage that can be switched and modulated properly.
+On paper the design was 100 V, 20 A and 600 W. The cooling I ended up mounting could carry about 210 W, and the bench confirmed 200 W continuous with the transistor cases near 100 °C. The 600 W target assumed a better thermal path than the finished board had, and the only honest way to close that gap is mechanical: transistors on the heatsink side of the board, a proper machined interface, and fans that can actually be switched and speed controlled.
 
-For the rest, the board does what it was built to do. If you want to reproduce it or poke at the firmware, the code and documentation live on [GitHub](https://github.com/lucas-vidmar/electronic-load) and at [el.vidm.ar](https://el.vidm.ar/).
+The rest of the instrument does what it was supposed to do. Costs stayed far below commercial gear: the whole build, including the heatsink, fans, printed enclosure, shipping and import duties, came to USD 938 in mid-2024, and the board with components assembled was about USD 204 per unit. For reference, the cheapest comparable commercial unit I looked at, a Chroma 63103A, sold for around USD 1,485.
+
+Code and documentation live on [GitHub](https://github.com/lucas-vidmar/electronic-load) and at [el.vidm.ar](https://el.vidm.ar/).
