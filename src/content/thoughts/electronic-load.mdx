@@ -21,7 +21,7 @@ If you want to know whether a power supply actually holds up under stress, or ho
   </figcaption>
 </figure>
 
-I built one from scratch: a bench-sized DC electronic load with a custom two-layer PCB, a 3D printed enclosure, active cooling with two fans, a front panel with a screen and rotary encoder, and a web interface over Wi-Fi. The design target was 100 V, 20 A and 600 W. The bench confirmed 200 W continuous, and the gap between those two numbers is most of the story.
+I built one from scratch: a bench-sized DC electronic load with a custom two-layer PCB, a 3D printed enclosure, active cooling with two fans, a front panel with a screen and rotary encoder, and a web interface over Wi-Fi. The design target was 100 V, 20 A and 600 W. On the bench it held 200 W continuous.
 
 <figure class="flex flex-col gap-gutter-xs">
   <img
@@ -43,7 +43,7 @@ The screen shows voltage, current, power and temperature while the test runs. Op
 
 ## How it works
 
-Inside, the electronic load is basically a very fast, very controllable variable resistor. A bank of power transistors absorbs the current, and an analog loop keeps it pinned to the value you dialed in. A small microcontroller runs the rest: it reads the encoder, paints the screen, serves the web page, watches the safety limits and nudges the analog loop toward the setpoint. Keeping the fast regulation analog and everything else digital is what makes it both stable and easy to live with.
+Inside, the load is a variable resistor built from power transistors. It switches current fast enough to hold a setpoint steady, and an analog loop keeps it there. A microcontroller does everything slower: reads the encoder, paints the screen, serves the web page, checks the safety limits and nudges the loop toward the setpoint. Fast regulation in hardware and the rest in software turned out to be an easy combination to live with.
 
 <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md items-start">
   <figure class="flex flex-col gap-gutter-xs">
@@ -77,22 +77,22 @@ Inside, the electronic load is basically a very fast, very controllable variable
 
 A few choices in the design were there to make it trustworthy on a bench:
 
-- It measures voltage and current on their own sensing paths, so the numbers on screen are measured, not assumed.
+- It measures voltage and current on their own sensing paths, so the numbers on screen come from measurement instead of the setpoint.
 - Remote sensing keeps the voltage reading honest under heavy load.
 - It watches temperature, runs the fans as needed and refuses to go past what the cooling can survive.
 - After a one-time trim against bench instruments, firmware corrects the leftover measurement error.
 
 ## What broke on the bench
 
-The first boards arrived, and then spent a few weeks teaching lessons the design never showed:
+The first boards arrived, and for a few weeks most of the work was fixing things the schematic never showed.
 
-- **Dead on power-up.** A regulator footprint was wrong and shorted its output to ground. Swapped the part and the board came alive.
-- **The trims fought each other.** Adjusting the current calibration also moved the voltage calibration, because both shared a divider. Retrimmed, and a cleaner fix is on the list for the next revision.
-- **A switch line picked up serial noise.** The mode switch control line shared traces with the serial port; cutting and rerouting those traces on the finished board fixed it.
-- **A short in the power jack.** It blew the input fuse, which got bridged with a wire to keep testing. A proper fuse and jack are still pending.
-- **Mounting the heatsink.** The fins were impossible to drill and the transistors were soldered too well to move, so they ended up on stacked insulating pads with thermal paste.
-- **Fan control.** Switching the fans with transistors did not work at 3.3 V, and one of the two speed control pins was dead. They now run straight from the supply and share the one working control pin, with a software loop tuned by hand at 100 W and 200 W.
-- **Calibration.** The pots got the coarse trim; the rest came from measuring against bench instruments and fitting a line to the leftover error. It was mostly a constant offset, so that was easy to take out in firmware.
+Power-up was dead. A regulator footprint had the wrong pinout and shorted its output to ground; once the part was swapped, the board came alive. Then the calibration trims fought each other, because adjusting current also moved voltage when both shared a divider. They got retrimmed with current first, and a cleaner fix went on the list for the next revision.
+
+Two more fixes happened on the finished board. A mode switch control line shared traces with the serial port and picked up noise, which took cutting and rerouting those traces. Then a short in the power jack blew the input fuse, which got bridged with a wire to keep testing. A proper fuse and jack are still pending.
+
+The heatsink was a fight of its own. The fins were impossible to drill and the transistors were soldered too well to move, so they ended up on stacked insulating pads with thermal paste. The fans also needed a rewrite: switching them with transistors did not work at 3.3 V, and one of the two speed control pins was dead. They now run straight from the supply and share the one working control pin, with a software loop tuned by hand at 100 W and 200 W.
+
+Calibration came last. The pots got the coarse trim, and the rest came from measuring against bench instruments and fitting a line to the leftover error. It was mostly a constant offset, so that was easy to take out in firmware.
 
 <figure class="flex flex-col gap-gutter-xs">
   <img
@@ -108,8 +108,8 @@ The first boards arrived, and then spent a few weeks teaching lessons the design
 
 ## Where it landed
 
-On paper the design was 100 V, 20 A and 600 W. The cooling I ended up mounting could carry about 210 W, and the bench confirmed 200 W continuous with the transistor cases near 100 °C. The 600 W target assumed a better thermal path than the finished board had, and the only honest way to close that gap is mechanical: transistors on the heatsink side of the board, a proper machined interface, and fans that can actually be switched and speed controlled.
+On paper the design was 100 V, 20 A and 600 W. The cooling I ended up mounting could carry about 210 W, and the bench confirmed 200 W continuous with the transistor cases near 100 °C. The 600 W target assumed a better thermal path than the finished board had. Closing that gap needs mechanical changes: transistors on the heatsink side of the board, a proper machined interface, and fans that can actually be switched and speed controlled.
 
-The rest of the instrument does what it was supposed to do. Costs stayed far below commercial gear: the whole build, including the heatsink, fans, printed enclosure, shipping and import duties, came to USD 938 in mid-2024, and the board with components assembled was about USD 204 per unit. For reference, the cheapest comparable commercial unit I looked at, a Chroma 63103A, sold for around USD 1,485.
+The rest of the instrument does what it was supposed to do. The whole build, including the heatsink, fans, printed enclosure, shipping and import duties, came to USD 938 in mid-2024, and the board with components assembled was about USD 204 per unit. The cheapest comparable commercial unit I looked at, a Chroma 63103A, sold for around USD 1,485.
 
 Code and documentation live on [GitHub](https://github.com/lucas-vidmar/electronic-load).
