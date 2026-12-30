@@ -1,0 +1,74 @@
+---
+title: "It’s hard to think in exponential terms"
+type: article
+year: "2026"
+month: "12"
+order: 1
+summary: "We are systematically bad at exponentials, and being told about them does not help. AI is the first technology where the thing that doubles is also the thing doing the doubling."
+---
+
+2026 was the year the AI labs started publishing numbers on how much of their own work the models are doing. [Anthropic reported](https://www.anthropic.com/institute/recursive-self-improvement) that more than 80% of the code merged into its codebase was written by Claude, up from low single digits before Claude Code launched in February 2025. [OpenAI reported](https://openai.com/index/research-acceleration-jagged-frontier/) that by October the median researcher was consuming 5.7 agent-workdays per day, up from about 0.5 in May.
+
+During this whole year, I found myself talking, for the first time, about AI with people who are not in the tech ecosystem (maybe a recession indicator, lol). And while doing so, I realized that the average person tends to really underestimate technical progress and the exponential nature of it.
+
+People are systematically bad at exponentials, and being told about exponentials does not help. AI is also the first technology where the thing that doubles is also the thing doing the doubling. Most people will underestimate it twice: once on the curve, and once on the loop.
+
+## Measured bias
+
+Some stylized facts:
+
+- [Wagenaar & Sagaria (1975)](https://doi.org/10.3758/BF03204114): two-thirds of people put exponential growth below 10% of the right answer. Instructions about exponential growth did not help, and neither did daily experience with growth.
+- [Levy & Tasoff (2016)](https://personal.lse.ac.uk/levymr/papers/EGBOC.pdf): people are overconfident in the wrong answer, so they never even reach for the calculator.
+- [Schonger & Sele (2021)](https://link.springer.com/article/10.1007/s00591-021-00306-7): framing growth as doubling times shrinks the bias; knowing about the bias does not. Awareness is not immunity.
+
+## What doubling looks like
+
+Start with the composite. Epoch’s Capability Index combines benchmark results across domains; each dot below is a model release, colored by lab, and each line tracks that lab’s frontier.
+
+<figure class="flex flex-col gap-gutter-xs">
+  <img
+    src="/images/exponential-terms/capability-by-lab.webp"
+    alt="Epoch Capabilities Index by model release date and lab, 2023 to December 2026, with a frontier line per lab"
+    class="w-full h-auto rounded border border-light-outline-variant dark:border-dark-outline-variant"
+    loading="lazy"
+  />
+  <figcaption class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+    Epoch Capabilities Index, snapshot of December 19, 2026
+  </figcaption>
+</figure>
+
+In March 2024, Claude Opus 3 did software tasks that took humans about four minutes. By the end of 2026, the frontier had outgrown the suite that measured it: METR’s original tasks, up to 30 hours long, are saturated. On [METR’s harder TH2 suite](https://metr.org/blog/2026-11-20-q4-2026-capability-update/) the strongest public models reach a 50% time horizon of up to 27 hours; across TH1.1 and TH2 combined, the frontier doubles roughly every 3.6 months. Opus 5.5 solves 77% of medium-to-large programs that would take human experts weeks to months; GPT-6 Astra scores 98% on [FrontierMath Tier 4](https://epoch.ai/frontiermath/tiers-1-4), problems designed to take a specialist one to two weeks.
+
+Mathematics had the same year. In May, an OpenAI model [disproved a 1946 Erdős conjecture on unit distances](https://openai.com/index/model-disproves-discrete-geometry-conjecture/), the first prominent open problem solved autonomously by AI. In September, Claude [formalized Andrew Wiles’s proof of Fermat’s Last Theorem in Lean](https://www.datacamp.com/blog/ai-proves-fermats-last-theorem), in 11 days. In November, an Anthropic mathematician working with Claude posted a [proof of the Riemann hypothesis](https://www.scientificamerican.com/article/the-ai-riemann-hypothesis-proof-is-almost-certainly-true-independent-mathematicians-attest/); independent mathematicians verified it. In December, Claude settled the [invariant subspace problem](https://www.quantamagazine.org/the-ai-avalanche-continues-to-sweep-over-math-20261211/), OpenAI disproved the smooth Poincaré conjecture in four dimensions, and an anonymous 4.5-million-line Lean proof settled resolution of singularities. [Science named AI’s transformation of mathematics its 2026 Breakthrough of the Year](https://www.science.org/content/article/breakthrough-2026). Several of these proofs have no human-readable version yet.
+
+<figure class="flex flex-col gap-gutter-xs">
+  <img
+    src="/images/exponential-terms/math-2026.webp"
+    alt="Timeline of AI-assisted mathematics milestones in 2026, from May to December"
+    class="w-full h-auto rounded border border-light-outline-variant dark:border-dark-outline-variant"
+    loading="lazy"
+  />
+  <figcaption class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+    AI-assisted mathematics milestones, 2026
+  </figcaption>
+</figure>
+
+## Self-improving is the name of the game
+
+Already in 1965, [I. J. Good](http://incompleteideas.net/papers/Good65ultraintelligent.pdf) had some initial thoughts about this: Let an “ultraintelligent machine” be one that can far surpass all the intellectual activities of any person. Since designing machines is one of those activities, an ultraintelligent machine “could design even better machines; there would then unquestionably be an ‘intelligence explosion’”. The first ultraintelligent machine would be “the last invention that man need ever make”, assuming it is docile. And then the observation that should be on the wall of every newsroom: this point “is made so seldom” that “highly intelligent people can overlook the ‘intelligence explosion’.”
+
+[Dario Amodei](https://darioamodei.com/post/we-must-pace-the-frontier), although not a saint worthy of my devotion, made the same point in September: “since roughly this summer, AI has been advancing drastically faster, driven primarily by AI’s growing ability to build the next generation of AI. This dynamic is called recursive self-improvement, and it is starting to happen across the industry.”
+
+## The best counterargument
+
+[Epoch’s capability index](https://epoch.ai/data-insights/eci-frontier-trend) is still a straight line: 14 points a year since reasoning models arrived in September 2024, against 6 before. [OpenAI’s internal index](https://openai.com/index/research-acceleration-jagged-frontier/) grows 16.4 points a year, and OpenAI’s own read is that its newest model sits on trend. [Cunningham and co-authors](https://arxiv.org/abs/2609.15802) calibrated the feedback loop and found it “not currently strong enough to generate a self-sustaining acceleration, though they appear to be strengthening”. The labs’ own reports still point to judgment, choosing the problem and trusting the result, as the remaining human input. And the macro data is small: [Acemoglu](https://economics.mit.edu/sites/default/files/2024-04/The%20Simple%20Macroeconomics%20of%20AI.pdf) caps the ten-year productivity gain at 0.71%.
+
+Those are the best objections, and they are timing statements: none says the loop is not closing, only that it is not closed yet. The difference between faster and exploding is being decided.
+
+## So…
+
+The bias is not stupidity. It is the default setting of a brain built to track the local, linear, immediate world. What makes it dangerous now is that the same brain has to evaluate a system whose output compounds, and the most threatening conclusion is also the one it wants to avoid the most.
+
+One more thing to get used to: the technology starts to feel like magic, and we use it anyway. In September 2026, Anthropic reported that [Claude had autonomously discovered a new enzyme system](https://www.anthropic.com/research/claude-discovers-novel-enzyme-system) with CRISPR-like repeats; its function is still unknown. My speculation is that, at some point, we will be using technology no living human fully understands.
+
+So the right default is simple: assume your first estimate was a low one.
