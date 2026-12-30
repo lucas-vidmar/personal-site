@@ -59,7 +59,7 @@ export const GET: APIRoute = async ({ site }) => {
       const roleLine =
         entry.data.roles.length > 0
           ? entry.data.roles
-              .map((role) => `${role.title} (${role.start} – ${role.end ?? 'present'})`)
+              .map((role) => `${role.title} (${role.start} – ${role.end ?? 'now'})`)
               .join(' → ')
           : `${entry.data.subtitle}${ongoing} [${range}]`;
       return `- [${entry.data.title}](${origin}/work/${entry.id}) — ${roleLine}: ${entry.data.summary}`;

@@ -18,10 +18,12 @@ const { title, subtitle, year, month, end, ongoing, summary, roles } = entry.dat
 const singleLabel = [year, month].filter(Boolean).join('.');
 const dateLabel =
   roles.length > 0
-    ? `${roles[0].start} – ${ongoing ? 'present' : (roles[roles.length - 1].end ?? '')}`
+    ? `${roles[0].start} – ${ongoing ? 'now' : (roles[roles.length - 1].end ?? '')}`
     : end
       ? `${singleLabel} – ${end}`
-      : singleLabel;
+      : ongoing
+        ? `${singleLabel} – now`
+        : singleLabel;
 const previousRoles = roles.length > 1 ? roles.slice(0, -1).reverse().map((role) => role.title) : [];
 const sections = headings.filter((heading) => heading.depth === 2);
 const hasSections = sections.length >= 2;
@@ -38,6 +40,28 @@ const hasSections = sections.length >= 2;
   </Fragment>
   <article class="flex flex-col gap-gutter-lg">
     <header class="flex flex-col gap-gutter-xs">
+      <div class="xl:hidden">
+        <a href="/" class="side-back">
+          <span class="side-back-label">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path
+                fill-rule="evenodd"
+                d="M5.293 12.707a1 1 0 0 1 0-1.414l5-5a1 1 0 1 1 1.414 1.414L8.414 11H18a1 1 0 1 1 0 2H8.414l3.293 3.293a1 1 0 0 1-1.414 1.414l-5-5Z"
+                clip-rule="evenodd"
+              />
+            </svg>
+            <span>Back</span>
+          </span>
+        </a>
+      </div>
       <div class="flex items-baseline justify-between gap-gutter-md">
         <h1 class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">
           {title}
@@ -50,18 +74,9 @@ const hasSections = sections.length >= 2;
           )
         }
       </div>
-      <div class="flex items-baseline gap-gutter-sm">
-        <p class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">
-          {subtitle}
-        </p>
-        {
-          ongoing && roles.length === 0 && (
-            <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
-              &middot; ongoing
-            </span>
-          )
-        }
-      </div>
+      <p class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">
+        {subtitle}
+      </p>
       {
         previousRoles.length > 0 && (
           <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
