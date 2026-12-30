@@ -15,6 +15,7 @@ const work = defineCollection({
     subtitle: z.string(),
     year: z.string().optional(),
     month: z.string().optional(),
+    end: z.string().optional(),
     order: z.number().default(100),
     ongoing: z.boolean().default(false),
     comingSoon: z.boolean().default(false),

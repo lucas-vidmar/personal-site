@@ -25,18 +25,86 @@ const personLd = {
   sameAs: profile.socials.filter((s) => !s.placeholder).map((s) => s.href),
 };
 
-let lastDisplayedWorkYear: string | undefined = undefined;
-const workRows = workEntries.map((entry) => {
-  const rawYear = entry.data.year;
-  const showYear = Boolean(rawYear && rawYear !== lastDisplayedWorkYear);
-  if (rawYear && !entry.data.placeholder) {
-    lastDisplayedWorkYear = rawYear;
-  }
+type WorkRow = {
+  key: string;
+  company: string;
+  role: string;
+  href: string | null;
+  muted: boolean;
+  start: string;
+  end: string | null;
+  year: string;
+  monthLabel: string;
+  range: string;
+};
+
+const padMonth = (value: string | undefined) => (value ?? '').padStart(2, '0');
+
+const buildWorkRow = (row: {
+  key: string;
+  company: string;
+  role: string;
+  href: string | null;
+  muted: boolean;
+  start: string;
+  end: string | null;
+}): WorkRow => {
+  const [startYear, startMonthRaw] = row.start.split('.');
+  const startMonth = padMonth(startMonthRaw);
+  const endYear = row.end?.slice(0, 4);
+  const endMonth = padMonth(row.end?.split('.')[1]);
+  const endPart = row.end ? endMonth : 'now';
+  const sameYear = endYear ? endYear === startYear : startYear === String(new Date().getFullYear());
   return {
-    entry,
-    displayYear: showYear ? rawYear : '',
+    ...row,
+    year: endYear ?? startYear,
+    monthLabel: endPart,
+    range: sameYear ? `${startMonth}–${endPart}` : `${startYear.slice(2)}.${startMonth}–${endPart}`,
   };
+};
+
+const workRows: WorkRow[] = workEntries.flatMap((entry) => {
+  const { title, subtitle, year, month, end, comingSoon, placeholder, roles } = entry.data;
+  const href = comingSoon ? null : `/work/${entry.id}`;
+  if (roles.length > 0) {
+    return roles.map((role, idx) =>
+      buildWorkRow({
+        key: `${entry.id}-${idx}`,
+        company: title,
+        role: role.title,
+        href,
+        muted: placeholder,
+        start: role.start,
+        end: role.end ?? null,
+      })
+    );
+  }
+  return [
+    buildWorkRow({
+      key: entry.id,
+      company: title,
+      role: subtitle,
+      href,
+      muted: placeholder,
+      start: [year, month].filter(Boolean).join('.'),
+      end: end ?? null,
+    }),
+  ];
 });
+
+workRows.sort((a, b) => {
+  const endCmp = (b.end ?? '9999.99').localeCompare(a.end ?? '9999.99');
+  if (endCmp !== 0) return endCmp;
+  const startCmp = b.start.localeCompare(a.start);
+  return startCmp !== 0 ? startCmp : a.key.localeCompare(b.key);
+});
+
+const workGroups: { year: string; rows: WorkRow[] }[] = [];
+for (const row of workRows) {
+  const current = workGroups[workGroups.length - 1];
+  if (current && current.year === row.year) current.rows.push(row);
+  else workGroups.push({ year: row.year, rows: [row] });
+}
 
 let lastDisplayedThoughtYear: string | undefined = undefined;
 const thoughtRows = thoughtEntries.map((entry) => {
@@ -106,7 +174,7 @@ const thoughtRows = thoughtEntries.map((entry) => {
     </p>
   </section>
 
-  <section aria-labelledby="work-heading" class="flex flex-col gap-gutter-sm">
+  <section aria-labelledby="work-heading" class="flex flex-col gap-gutter-md">
     <h2
       id="work-heading"
       class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant"
@@ -114,108 +182,57 @@ const thoughtRows = thoughtEntries.map((entry) => {
       Work
     </h2>
 
-    <nav aria-label="Work index">
-      <ul class="flex flex-col gap-gutter-sm sm:gap-gutter-xs">
-        {
-          workRows.map(({ entry, displayYear }) => {
-            const { title, subtitle, month, ongoing, comingSoon, placeholder, roles } = entry.data;
-            if (comingSoon) {
-              return (
-                <li
-                  id={entry.id}
-                  class="grid grid-cols-[50px_36px_1fr] sm:grid-cols-[58px_38px_1fr_auto] items-baseline gap-gutter-sm py-gutter-xs cursor-default"
-                >
-                  <span
-                    aria-hidden={!displayYear ? 'true' : undefined}
-                    class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums"
-                  >
-                    {displayYear}
-                  </span>
-                  <span
-                    aria-hidden={!month ? 'true' : undefined}
-                    class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums"
-                  >
-                    {month ?? ''}
-                  </span>
-                  <div class="flex flex-col gap-gutter-xs sm:contents">
-                    <span class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
-                      {title}
-                    </span>
-                    <span class="font-body text-body-sm sm:text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant sm:text-right">
-                      {subtitle}
-                    </span>
-                  </div>
-                </li>
-              );
-            }
-
-            return (
-              <li
-                id={entry.id}
-                class="group relative grid grid-cols-[50px_36px_1fr] sm:grid-cols-[58px_38px_1fr_auto] items-baseline gap-gutter-sm py-gutter-xs"
-              >
+    <nav aria-label="Work index" class="flex flex-col gap-gutter-md">
+      {
+        workGroups.map((group) => (
+          <ul class="flex flex-col gap-gutter-xs">
+            {group.rows.map((row, idx) => (
+              <li class="group relative grid grid-cols-[44px_64px_1fr] sm:grid-cols-[48px_72px_1fr_auto] items-baseline gap-gutter-sm py-gutter-xs">
                 <span
-                  aria-hidden={!displayYear ? 'true' : undefined}
+                  aria-hidden={idx === 0 ? undefined : 'true'}
                   class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums"
                 >
-                  {displayYear}
+                  {idx === 0 ? group.year : ''}
                 </span>
-                <span
-                  aria-hidden={!month ? 'true' : undefined}
-                  class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums"
-                >
-                  {month ?? ''}
+                <span class="font-body text-body-md text-light-outline dark:text-dark-outline tabular-nums whitespace-nowrap">
+                  <span aria-hidden="true" class="group-hover:hidden group-focus-within:hidden">
+                    {row.monthLabel}
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    class="hidden group-hover:inline group-focus-within:inline text-light-on-surface-variant dark:text-dark-on-surface-variant"
+                  >
+                    {row.range}
+                  </span>
+                  <span class="sr-only">{row.range}</span>
                 </span>
                 <div class="flex flex-col gap-gutter-xs sm:contents">
-                  <div class="flex flex-wrap items-baseline gap-gutter-sm">
+                  {row.href ? (
                     <a
-                      href={`/work/${entry.id}`}
+                      href={row.href}
                       class:list={[
-                        "before:content-[''] before:absolute before:inset-0 underline underline-offset-2 decoration-light-outline-variant dark:decoration-dark-outline-variant group-hover:bg-light-primary dark:group-hover:bg-dark-primary group-hover:text-light-on-primary dark:group-hover:text-dark-on-primary group-hover:no-underline focus-visible:bg-light-primary dark:focus-visible:bg-dark-primary focus-visible:text-light-on-primary dark:focus-visible:text-dark-on-primary focus-visible:no-underline focus-visible:outline-none",
-                        placeholder
+                        "before:content-[''] before:absolute before:inset-0 justify-self-start underline underline-offset-2 decoration-light-outline-variant dark:decoration-dark-outline-variant group-hover:bg-light-primary dark:group-hover:bg-dark-primary group-hover:text-light-on-primary dark:group-hover:text-dark-on-primary group-hover:no-underline focus-visible:bg-light-primary dark:focus-visible:bg-dark-primary focus-visible:text-light-on-primary dark:focus-visible:text-dark-on-primary focus-visible:no-underline focus-visible:outline-none",
+                        row.muted
                           ? 'text-light-on-surface-variant dark:text-dark-on-surface-variant'
                           : 'text-light-on-surface dark:text-dark-on-surface',
                       ]}
                     >
-                      <span class="font-body text-body-md">{title}</span>
+                      <span class="font-body text-body-md">{row.company}</span>
                     </a>
-                    {ongoing && (
-                      <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
-                        ongoing
-                      </span>
-                    )}
-                  </div>
-                  {roles.length > 0 ? (
-                    <ul class="flex flex-col gap-gutter-xs sm:text-right">
-                      {[...roles].reverse().map((role, idx) => (
-                        <li class="flex flex-col gap-gutter-xs sm:flex-row sm:flex-wrap sm:items-baseline sm:justify-end sm:gap-x-gutter-sm sm:gap-y-0">
-                          <span
-                            class:list={[
-                              'font-body text-body-sm',
-                              idx === 0
-                                ? 'text-light-on-surface dark:text-dark-on-surface'
-                                : 'text-light-on-surface-variant dark:text-dark-on-surface-variant',
-                            ]}
-                          >
-                            {role.title}
-                          </span>
-                          <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums whitespace-nowrap">
-                            {role.start} – {role.end ?? 'present'}
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
                   ) : (
-                    <span class="font-body text-body-sm sm:text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant sm:text-right">
-                      {subtitle}
+                    <span class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant justify-self-start">
+                      {row.company}
                     </span>
                   )}
+                  <span class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant sm:text-right">
+                    {row.role}
+                  </span>
                 </div>
               </li>
-            );
-          })
-        }
-      </ul>
+            ))}
+          </ul>
+        ))
+      }
     </nav>
   </section>
 

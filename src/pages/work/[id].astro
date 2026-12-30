@@ -14,11 +14,14 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props;
 const { Content, headings } = await render(entry);
-const { title, subtitle, year, month, ongoing, summary, roles } = entry.data;
+const { title, subtitle, year, month, end, ongoing, summary, roles } = entry.data;
+const singleLabel = [year, month].filter(Boolean).join('.');
 const dateLabel =
   roles.length > 0
     ? `${roles[0].start} – ${ongoing ? 'present' : (roles[roles.length - 1].end ?? '')}`
-    : [year, month].filter(Boolean).join('.');
+    : end
+      ? `${singleLabel} – ${end}`
+      : singleLabel;
 const sections = headings.filter((heading) => heading.depth === 2);
 const hasSections = sections.length >= 2;
 ---
