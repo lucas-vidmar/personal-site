@@ -135,16 +135,20 @@ const ogImageUrl = new URL('/og.png', Astro.site ?? profile.siteUrl).toString();
             </div>
             <div></div>
           </div>
-          <span class="group relative inline-flex">
+          <button
+            id="mate-trigger"
+            type="button"
+            aria-label="Made by Lucas in BA — transform page into 3D mate and termo"
+            class="group relative inline-flex cursor-pointer rounded-sm p-1 -m-1 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary"
+          >
             <svg
               xmlns="http://www.w3.org/2000/svg"
               viewBox="150 37.5 900 1012.5"
               width="16"
               height="18"
               fill="currentColor"
-              role="img"
-              aria-label="Made by Lucas in BA"
-              class="block text-light-on-surface-variant dark:text-dark-on-surface-variant transition-colors group-hover:text-light-on-surface dark:group-hover:text-dark-on-surface"
+              aria-hidden="true"
+              class="block text-light-on-surface-variant dark:text-dark-on-surface-variant transition-transform transition-colors duration-150 group-hover:scale-110 group-hover:text-light-on-surface dark:group-hover:text-dark-on-surface active:scale-95"
             >
               <rect x="225" y="37.5" width="262.5" height="75" />
               <rect x="487.5" y="112.5" width="75" height="112.5" />
@@ -162,11 +166,11 @@ const ogImageUrl = new URL('/og.png', Astro.site ?? profile.siteUrl).toString();
             </svg>
             <span
               aria-hidden="true"
-              class="pointer-events-none absolute left-1/2 top-full mt-2 -translate-x-1/2 whitespace-nowrap rounded-sm bg-light-primary px-2 py-1 font-body text-label-sm text-light-on-primary opacity-0 transition-opacity duration-150 dark:bg-dark-primary dark:text-dark-on-primary group-hover:opacity-100"
+              class="pointer-events-none absolute left-1/2 top-full mt-2 -translate-x-1/2 whitespace-nowrap rounded-sm bg-light-primary px-2 py-1 font-body text-label-sm text-light-on-primary opacity-0 transition-opacity duration-150 dark:bg-dark-primary dark:text-dark-on-primary group-hover:opacity-100 group-focus-visible:opacity-100"
             >
               Made by Lucas in BA
             </span>
-          </span>
+          </button>
         </footer>
         </main>
         {
@@ -197,6 +201,15 @@ const ogImageUrl = new URL('/og.png', Astro.site ?? profile.siteUrl).toString();
           });
         }
       })();
+    </script>
+    <script>
+      const trigger = document.getElementById('mate-trigger');
+      if (trigger) {
+        trigger.addEventListener('click', async () => {
+          const { launchMate3D } = await import('../scripts/mate-scene');
+          launchMate3D(trigger);
+        });
+      }
     </script>
   </body>
 </html>
