@@ -22,6 +22,7 @@ const dateLabel =
     : end
       ? `${singleLabel} – ${end}`
       : singleLabel;
+const previousRoles = roles.length > 1 ? roles.slice(0, -1).reverse().map((role) => role.title) : [];
 const sections = headings.filter((heading) => heading.depth === 2);
 const hasSections = sections.length >= 2;
 ---
@@ -49,40 +50,25 @@ const hasSections = sections.length >= 2;
           )
         }
       </div>
-      {roles.length > 0 ? (
-        <ul class="flex flex-col gap-gutter-xs">
-          {roles.map((role, idx) => (
-            <li class="flex items-baseline justify-between gap-gutter-md">
-              <span
-                class:list={[
-                  'font-body text-body-sm',
-                  idx === roles.length - 1
-                    ? 'text-light-on-surface dark:text-dark-on-surface'
-                    : 'text-light-on-surface-variant dark:text-dark-on-surface-variant',
-                ]}
-              >
-                {role.title}
-              </span>
-              <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums whitespace-nowrap">
-                {role.start} – {role.end ?? 'present'}
-              </span>
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <div class="flex items-baseline gap-gutter-sm">
-          <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
-            {subtitle}
-          </span>
-          {
-            ongoing && (
-              <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
-                &middot; ongoing
-              </span>
-            )
-          }
-        </div>
-      )}
+      <div class="flex items-baseline gap-gutter-sm">
+        <p class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">
+          {subtitle}
+        </p>
+        {
+          ongoing && roles.length === 0 && (
+            <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              &middot; ongoing
+            </span>
+          )
+        }
+      </div>
+      {
+        previousRoles.length > 0 && (
+          <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            Previously {previousRoles.join(', ')}
+          </p>
+        )
+      }
     </header>
 
     {
