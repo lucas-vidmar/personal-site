@@ -48,3 +48,12 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+      - name: Submit URLs to IndexNow
+        continue-on-error: true
+        run: |
+          sleep 10
+          URLS=$(curl -sS https://vidm.ar/sitemap-0.xml | grep -o '<loc>[^<]*</loc>' | sed 's/<[^>]*>//g' | jq -R -s -c 'split("\n") | map(select(length > 0))')
+          curl -sS -o /dev/null -w "indexnow %{http_code}\n" -X POST "https://api.indexnow.org/indexnow" \
+            -H "Content-Type: application/json; charset=utf-8" \
+            -d "{\"host\":\"vidm.ar\",\"key\":\"8de2641220c64a72aea0fb9bc618cfa9\",\"keyLocation\":\"https://vidm.ar/8de2641220c64a72aea0fb9bc618cfa9.txt\",\"urlList\":${URLS}}"
