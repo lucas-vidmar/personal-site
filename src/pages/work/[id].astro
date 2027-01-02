@@ -14,7 +14,7 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props;
 const { Content, headings } = await render(entry);
-const { title, subtitle, year, month, end, ongoing, summary, roles } = entry.data;
+const { title, subtitle, seoTitle, year, month, end, ongoing, summary, roles } = entry.data;
 const singleLabel = [year, month].filter(Boolean).join('.');
 const dateLabel =
   roles.length > 0
@@ -27,13 +27,45 @@ const dateLabel =
 const previousRoles = roles.length > 1 ? roles.slice(0, -1).reverse().map((role) => role.title) : [];
 const sections = headings.filter((heading) => heading.depth === 2);
 const hasSections = sections.length >= 2;
+
+const currentRole = roles.length > 0 ? roles[roles.length - 1].title : subtitle;
+const pageTitle = seoTitle ?? `${currentRole} at ${title} — ${profile.name}`;
+const canonicalUrl = new URL(`/work/${entry.id}/`, Astro.site ?? profile.siteUrl).toString();
+const startDate = (roles.length > 0 ? roles[0].start : singleLabel).replace('.', '-');
+const endDate = end ? end.replace('.', '-') : undefined;
+const workLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  '@id': `${canonicalUrl}#webpage`,
+  url: canonicalUrl,
+  name: currentRole === subtitle ? `${currentRole} at ${title}` : currentRole,
+  description: summary,
+  inLanguage: 'en',
+  isPartOf: { '@type': 'WebSite', name: profile.name, url: `${profile.siteUrl}/` },
+  author: {
+    '@id': `${profile.siteUrl}/#person`,
+    '@type': 'Person',
+    name: profile.name,
+    url: `${profile.siteUrl}/`,
+  },
+  about: { '@type': 'Organization', name: title },
+  mainEntity: {
+    '@type': 'OrganizationRole',
+    roleName: currentRole,
+    worksFor: { '@type': 'Organization', name: title },
+    ...(startDate && { startDate }),
+    ...(endDate && { endDate }),
+  },
+};
 ---
 
 <BaseLayout
-  title={`${title} — ${profile.name}`}
+  title={pageTitle}
   description={summary}
+  ogImageAlt={`${currentRole} at ${title}`}
   showBackHome={true}
   sideNav={true}
+  jsonLd={workLd}
 >
   <Fragment slot="sideNav">
     <SideNav title={title} sections={sections} />

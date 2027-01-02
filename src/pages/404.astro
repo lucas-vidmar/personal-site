@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { profile } from '../data/profile';
 ---
 
-<BaseLayout title={`Not found — ${profile.name}`} description="Page not found." showBackHome={true}>
+<BaseLayout title={`Not found — ${profile.name}`} description="Page not found." showBackHome={true} robots="noindex">
   <section class="flex flex-col gap-gutter-sm">
     <h1 class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">
       404

@@ -62,7 +62,7 @@ export const GET: APIRoute = async ({ site }) => {
               .map((role) => `${role.title} (${role.start} – ${role.end ?? 'now'})`)
               .join(' → ')
           : `${entry.data.subtitle}${ongoing} [${range}]`;
-      return `- [${entry.data.title}](${origin}/work/${entry.id}) — ${roleLine}: ${entry.data.summary}`;
+      return `- [${entry.data.title}](${origin}/work/${entry.id}/) — ${roleLine}: ${entry.data.summary}`;
     }),
   ];
 
@@ -73,7 +73,7 @@ export const GET: APIRoute = async ({ site }) => {
       '',
       ...thoughts.map(
         (entry) =>
-          `- [${entry.data.title}](${origin}/thoughts/${entry.id}) (${entry.data.type}, ${entry.data.year}.${entry.data.month}): ${entry.data.summary}`
+          `- [${entry.data.title}](${origin}/thoughts/${entry.id}/) (${entry.data.type}, ${entry.data.year}.${entry.data.month}): ${entry.data.summary}`
       )
     );
   }

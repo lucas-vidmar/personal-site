@@ -8,7 +8,10 @@ interface Props {
   showBackHome?: boolean;
   sideNav?: boolean;
   ogType?: string;
+  ogImage?: string;
+  ogImageAlt?: string;
   publishedTime?: string;
+  robots?: string;
   jsonLd?: Record<string, unknown>;
 }
 
@@ -18,12 +21,15 @@ const {
   showBackHome = false,
   sideNav = false,
   ogType = 'website',
+  ogImage = '/og.png',
+  ogImageAlt,
   publishedTime,
+  robots,
   jsonLd,
 } = Astro.props;
 
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? profile.siteUrl).toString();
-const ogImageUrl = new URL('/og.png', Astro.site ?? profile.siteUrl).toString();
+const ogImageUrl = new URL(ogImage, Astro.site ?? profile.siteUrl).toString();
 ---
 
 <!doctype html>
@@ -34,19 +40,30 @@ const ogImageUrl = new URL('/og.png', Astro.site ?? profile.siteUrl).toString();
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title={`${profile.name} — Thoughts`}
+      href="/feed.xml"
+    />
+    {robots && <meta name="robots" content={robots} />}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content={ogType} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:site_name" content={profile.name} />
     <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:alt" content={ogImageAlt ?? title} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     {publishedTime && <meta property="article:published_time" content={publishedTime} />}
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@lucasvidmar" />
+    <meta name="twitter:creator" content="@lucasvidmar" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageUrl} />
+    <meta name="twitter:image:alt" content={ogImageAlt ?? title} />
     {
       jsonLd && (
         <script

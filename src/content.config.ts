@@ -13,6 +13,7 @@ const work = defineCollection({
   schema: z.object({
     title: z.string(),
     subtitle: z.string(),
+    seoTitle: z.string().optional(),
     year: z.string().optional(),
     month: z.string().optional(),
     end: z.string().optional(),

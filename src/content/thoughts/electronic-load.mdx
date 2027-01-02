@@ -4,7 +4,7 @@ type: project
 year: "2025"
 month: "06"
 order: 4
-summary: "A bench DC electronic load built from scratch: 100 V and 20 A design ratings, four load modes, custom PCB, 3D printed enclosure and a Wi-Fi web UI, running 200 W continuous."
+summary: "A bench DC electronic load built from scratch: 100 V, 20 A, four load modes, custom PCB, 3D printed enclosure, Wi-Fi web UI, and 200 W continuous on the bench."
 ---
 
 If you want to know whether a power supply actually holds up under stress, or how much capacity a battery really has left, you need a programmable electronic load. A power resistor only gives you one fixed operating point; covering the rest means swapping parts and wiring protection around them. Commercial bench units do the job, but they are expensive, bulky and closed boxes.
@@ -13,8 +13,10 @@ If you want to know whether a power supply actually holds up under stress, or ho
   <img
     src="/images/electronic-load/el-ps.webp"
     alt="Electronic load running side by side with two bench power supplies"
+    width="1200"
+    height="539"
     class="w-full h-auto rounded border border-light-outline-variant dark:border-dark-outline-variant"
-    loading="lazy"
+    decoding="async" loading="eager" fetchpriority="high"
   />
   <figcaption class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
     Testing the device live on the bench
@@ -27,8 +29,10 @@ I built one from scratch: a bench-sized DC electronic load with a custom two-lay
   <img
     src="/images/electronic-load/render.webp"
     alt="3D render of the populated electronic load PCB showing the power stage, DUT terminals and control connectors"
+    width="1400"
+    height="817"
     class="w-full h-auto rounded border border-light-outline-variant dark:border-dark-outline-variant"
-    loading="lazy"
+    decoding="async" loading="lazy"
   />
   <figcaption class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
     Populated board, v1.0. The 600W on the silkscreen is the design target; the bench result is below
@@ -51,8 +55,10 @@ Inside, the load is a variable resistor built from power transistors. It switche
       <img
         src="/images/electronic-load/pcb-front.webp"
         alt="Top side of the assembled electronic load PCB"
+        width="1400"
+        height="1067"
         class="w-full h-auto"
-        loading="lazy"
+        decoding="async" loading="lazy"
       />
     </div>
     <figcaption class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-center">
@@ -65,8 +71,10 @@ Inside, the load is a variable resistor built from power transistors. It switche
       <img
         src="/images/electronic-load/pcb-back.webp"
         alt="Bottom side of the electronic load PCB showing the two-layer layout and traces"
+        width="1400"
+        height="1149"
         class="w-full h-auto"
-        loading="lazy"
+        decoding="async" loading="lazy"
       />
     </div>
     <figcaption class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-center">
@@ -98,8 +106,10 @@ Calibration came last. The pots got the coarse trim, and the rest came from meas
   <img
     src="/images/electronic-load/heatsink.webp"
     alt="Open enclosure showing the finned aluminium heatsink above the PCB and two fans"
+    width="1600"
+    height="994"
     class="w-full h-auto rounded border border-light-outline-variant dark:border-dark-outline-variant"
-    loading="lazy"
+    decoding="async" loading="lazy"
   />
   <figcaption class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
     Heatsink and fan assembly on top of the board, inside the printed enclosure

@@ -15,9 +15,12 @@ const thoughtEntries = (await getCollection('thoughts', ({ data }) => !data.draf
 const personLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
+  '@id': `${profile.siteUrl}/#person`,
   name: profile.name,
-  url: profile.siteUrl,
+  url: `${profile.siteUrl}/`,
   email: `mailto:${profile.email}`,
+  description: profile.description,
+  image: `${profile.siteUrl}/og.png`,
   jobTitle: 'VP of Innovation',
   worksFor: { '@type': 'Organization', name: 'AgileEngine' },
   alumniOf: { '@type': 'CollegeOrUniversity', name: 'UADE' },
@@ -65,7 +68,7 @@ const buildWorkRow = (row: {
 
 const workRows: WorkRow[] = workEntries.flatMap((entry) => {
   const { title, subtitle, year, month, end, comingSoon, placeholder, roles } = entry.data;
-  const href = comingSoon ? null : `/work/${entry.id}`;
+  const href = comingSoon ? null : `/work/${entry.id}/`;
   if (roles.length > 0) {
     return roles.map((role, idx) =>
       buildWorkRow({
@@ -239,17 +242,17 @@ const thoughtRows = thoughtEntries.map((entry) => {
   {
     thoughtRows.length > 0 && (
       <section aria-label="Thoughts" class="flex flex-col gap-gutter-sm">
-        <div class="flex items-baseline">
+        <h2 class="flex items-baseline font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
           <button
             id="thoughts-toggle"
             type="button"
             aria-expanded="true"
             aria-controls="thoughts-panel"
-            class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant ink-link cursor-pointer"
+            class="ink-link cursor-pointer"
           >
             Thoughts
           </button>
-        </div>
+        </h2>
 
         <div id="thoughts-panel">
           <nav aria-label="Thoughts index">
@@ -269,7 +272,7 @@ const thoughtRows = thoughtEntries.map((entry) => {
                     </span>
                     <div class="flex flex-col gap-gutter-xs sm:contents">
                       <a
-                        href={`/thoughts/${entry.id}`}
+                        href={`/thoughts/${entry.id}/`}
                         class:list={[
                           "before:content-[''] before:absolute before:inset-0 self-start sm:justify-self-start underline underline-offset-2 decoration-light-outline-variant dark:decoration-dark-outline-variant group-hover:bg-light-primary dark:group-hover:bg-dark-primary group-hover:text-light-on-primary dark:group-hover:text-dark-on-primary group-hover:no-underline focus-visible:bg-light-primary dark:focus-visible:bg-dark-primary focus-visible:text-light-on-primary dark:focus-visible:text-dark-on-primary focus-visible:no-underline focus-visible:outline-none",
                           placeholder

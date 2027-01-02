@@ -18,15 +18,30 @@ const { title, type, year, month, summary } = entry.data;
 const dateLabel = [year, month].filter(Boolean).join('.');
 const publishedTime = `${year}-${month}-01`;
 const canonicalUrl = new URL(`/thoughts/${entry.id}/`, Astro.site ?? profile.siteUrl).toString();
+const ogImage = `/og/${entry.id}.png`;
 const articleLd = {
   '@context': 'https://schema.org',
   '@type': 'Article',
+  '@id': `${canonicalUrl}#article`,
   headline: title,
   description: summary,
   datePublished: publishedTime,
+  dateModified: publishedTime,
   inLanguage: 'en',
+  url: canonicalUrl,
   mainEntityOfPage: canonicalUrl,
-  author: { '@type': 'Person', name: profile.name, url: profile.siteUrl },
+  image: new URL(ogImage, Astro.site ?? profile.siteUrl).toString(),
+  author: {
+    '@id': `${profile.siteUrl}/#person`,
+    '@type': 'Person',
+    name: profile.name,
+    url: `${profile.siteUrl}/`,
+  },
+  isPartOf: {
+    '@type': 'Blog',
+    name: `${profile.name} — Thoughts`,
+    url: `${profile.siteUrl}/`,
+  },
 };
 const sections = headings.filter((heading) => heading.depth === 2);
 const hasSections = sections.length >= 2;
@@ -38,6 +53,8 @@ const hasSections = sections.length >= 2;
   showBackHome={true}
   sideNav={true}
   ogType="article"
+  ogImage={ogImage}
+  ogImageAlt={title}
   publishedTime={publishedTime}
   jsonLd={articleLd}
 >
